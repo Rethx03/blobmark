@@ -1,0 +1,38 @@
+/*
+ * Component styles for the Blobmark avatar.
+ * Import this file once in the host application:
+ *
+ *   import "blobmark/style.css";
+ *
+ * The mark itself renders inline SVG inside a sized host element; these rules
+ * keep the host square and let the SVG fill it without leaking app styles.
+ */
+.blob-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.blob-mark__canvas {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.blob-mark__canvas > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mark-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 30px 34px rgba(0, 0, 0, 0.32));
+}
