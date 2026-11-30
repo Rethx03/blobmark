@@ -24,7 +24,6 @@ interface CopySet {
   readonly liveComposite: string;
   readonly maxFrameRate: (rate: number) => string;
   readonly currentState: string;
-  readonly clip: string;
   readonly poke: string;
   readonly stateLibrary: string;
   readonly stateCount: (count: number) => string;
@@ -67,7 +66,6 @@ const EN: CopySet = {
   liveComposite: "LIVE COMPOSITE",
   maxFrameRate: (rate) => `${rate} FPS MAX`,
   currentState: "CURRENT STATE",
-  clip: "CLIP",
   poke: "Poke",
   stateLibrary: "STATE LIBRARY",
   stateCount: (count) => `${count} states`,
@@ -241,7 +239,6 @@ const ZH: CopySet = {
   liveComposite: "实时合成",
   maxFrameRate: (rate) => `最高 ${rate} FPS`,
   currentState: "当前状态",
-  clip: "动画片段",
   poke: "戳一下",
   stateLibrary: "状态库",
   stateCount: (count) => `共 ${count} 个状态`,

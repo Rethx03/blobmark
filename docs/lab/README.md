@@ -4,7 +4,6 @@
 状态面板的 **Lab** 页签新增了行为，身体网格从 26 个变成 28 个。
 
 - 真实引擎渲染预览：[real-engine-preview.html](real-engine-preview.html)
-- 形象源数据：[`src/avatar/lab/forms.ts`](../../src/avatar/lab/forms.ts)
 - 引擎数据：[`src/engine/mark-engine.js`](../../src/engine/mark-engine.js)
 
 > 猫耳和橡果已经移除；`shy` 已还原成原来的 `Idle_D + calm` 情绪动作，
@@ -66,8 +65,6 @@ wink   : clips [Wink_A],       face wink,               next idle
 
 - `types.ts`：`SHAPE_OPTIONS` +2；`Lab` 组加入 `pace`/`wink`。
 - `i18n.ts`：中英文的身体、状态、表情（wink）标签。
-- `shapeGeometry.ts`：可读渲染器的 28 个形状支持（`getLabForm()` 复用同一套半径函数）。
-- 可读渲染器也补了 wink 眼型，保持两套实现观感接近。
 
 ## 三、实测（真实引擎，`createMotionCore` + `createStateGraph` + `renderMarkScene`）
 
@@ -86,11 +83,11 @@ wink   : clips [Wink_A],       face wink,               next idle
 ## 四、验证
 
 ```bash
-npx tsc --noEmit     # 通过
-npm run build        # 需在本地运行；受限沙箱里 Vite/Vitest 会因 spawn EPERM 失败
+npm run check        # 通过
+npm test             # 通过
+npm run build        # 通过
 ```
 
-`src/avatar/lab/lab.test.ts` 覆盖可读引擎版本的路径/半径/状态时序；
 真实引擎的验证脚本以无头方式跑过（见上方表格）。
 
 ## 五、代码位置

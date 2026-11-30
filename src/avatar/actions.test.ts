@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { STATE_DEFINITIONS } from "./animationClips.js";
 import {
   AVATAR_ACTIONS,
   DEFAULT_ACTION_ID,
@@ -9,7 +8,11 @@ import {
   listAvatarActions,
   resolveAvatarAction,
 } from "./actions.js";
-import type { MarkState } from "./types.js";
+import { MARK_STATE_GROUPS, type MarkState } from "./types.js";
+
+const stateIds = new Set<string>(
+  MARK_STATE_GROUPS.flatMap((group) => group.states),
+);
 
 describe("avatar actions", () => {
   beforeEach(() => {
@@ -25,7 +28,7 @@ describe("avatar actions", () => {
       expect(action.steps.length, action.id).toBeGreaterThan(0);
       expect(action.labelZh.length, action.id).toBeGreaterThan(0);
       for (const step of action.steps) {
-        expect(STATE_DEFINITIONS[step.state], `${action.id}: ${step.state}`).toBeDefined();
+        expect(stateIds.has(step.state), `${action.id}: ${step.state}`).toBe(true);
         expect(step.durationMs ?? DEFAULT_ACTION_STEP_MS).toBeGreaterThan(0);
       }
     }

@@ -5,18 +5,20 @@ describe("package surface", () => {
   it("exports components, hook, catalogs, presets, and actions", () => {
     expect(api.BlobMark).toBeDefined();
     expect(api.MarkCanvas).toBe(api.BlobMark);
-    expect(api.SvgMark).toBeDefined();
-    expect(api.SvgBlobMark).toBe(api.SvgMark);
     expect(typeof api.useBlobMark).toBe("function");
     expect(typeof api.mountBlobMark).toBe("function");
     expect(typeof api.createAvatarConfig).toBe("function");
     expect(typeof api.createAvatarActionRunner).toBe("function");
+    // The readable reconstruction renderer was removed; nothing may re-export it.
+    expect("SvgBlobMark" in api).toBe(false);
+    expect("MarkMotionEngine" in api).toBe(false);
   });
 
   it("ships the full shape, color, and state catalogs", () => {
     expect(api.SHAPE_OPTIONS).toHaveLength(28);
     expect(api.COLOR_OPTIONS).toHaveLength(11);
     expect(api.MARK_STATE_GROUPS.flatMap((group) => group.states)).toHaveLength(59);
+    expect(api.listMarkStates()).toHaveLength(59);
     expect(Object.keys(api.AVATAR_PRESETS).length).toBeGreaterThanOrEqual(8);
     expect(Object.keys(api.AVATAR_ACTIONS).length).toBeGreaterThanOrEqual(12);
   });

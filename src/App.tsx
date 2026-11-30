@@ -9,7 +9,6 @@ import {
   MARK_STATE_GROUPS,
   MarkCanvas,
   SHAPE_OPTIONS,
-  STATE_DEFINITIONS,
   type BotColor,
   type BotShape,
   type BlobMarkHandle,
@@ -89,7 +88,6 @@ export default function App() {
     }
   }, [copy.documentTitle, language]);
 
-  const definition = STATE_DEFINITIONS[state];
   const paletteColorHex =
     COLOR_OPTIONS.find(({ id }) => id === color)?.hex ?? "#1084fe";
   const effectiveColorHex = customColor ?? paletteColorHex;
@@ -173,10 +171,6 @@ export default function App() {
               <div>
                 <span className="micro-label">{copy.currentState}</span>
                 <strong>{copy.states[state]}</strong>
-              </div>
-              <div>
-                <span className="micro-label">{copy.clip}</span>
-                <strong>{definition.clips[0]}</strong>
               </div>
               <button
                 className="poke-button"
@@ -356,7 +350,7 @@ export default function App() {
       </section>
 
       <footer className="footer">
-        <span>blobmark · v0.2.0</span>
+        <span>blobmark · v0.3.0</span>
       </footer>
     </main>
   );

@@ -43,8 +43,8 @@ The package is consumed like any other dependency. Three ways to install it:
 npm install ../blobmark
 
 # From a packed tarball (works without a registry)
-npm pack                # creates blobmark-0.2.0.tgz
-npm install ./blobmark-0.2.0.tgz
+npm pack                # creates blobmark-0.3.0.tgz
+npm install ./blobmark-0.3.0.tgz
 
 # From a registry, after publishing
 npm install blobmark
@@ -213,8 +213,6 @@ import {
   canonicalBody,
   createAppearance,
   createMarkEngine,
-  getShapeGeometry,
-  STATE_DEFINITIONS,
 } from "blobmark/vanilla";
 ```
 
@@ -228,18 +226,16 @@ import {
 
 The catalogs are exported as values for building your own UI:
 `SHAPE_OPTIONS` (28), `COLOR_OPTIONS` (11 + hex), `MARK_STATE_GROUPS` (59),
-`STATE_DEFINITIONS`, `MOTION_CLIPS`, `ACTIVITY_TO_STATE`, and `listMarkStates()`.
+`ACTIVITY_TO_STATE`, and `listMarkStates()`.
 
 ### Server rendering
 
 `BlobMark` paints the real engine only in the browser; on the server it
-renders the sized host element and hydrates on the client. For markup-only or
-static SVG rendering, `SvgBlobMark` (the behavioural fallback renderer)
-renders a complete SVG on the server as well.
+renders the sized host element and hydrates on the client. In React Server
+Component frameworks, use `BlobMark` inside a client component.
 
-In React Server Component frameworks, use `BlobMark` inside a client
-component. The data exports (presets, actions, catalogs, `deriveMarkState`) have
-no browser dependency and are safe to use on the server.
+The data exports (presets, actions, catalogs, `deriveMarkState`) have no browser
+dependency and are safe to use on the server.
 
 ## Run the demo locally
 
@@ -288,21 +284,16 @@ src/
 ├─ vanilla.ts                 React-free package entry
 ├─ avatar/
 │  ├─ index.ts                public API barrel
-│  ├─ types.ts                shapes, colors, states, and frame types
+│  ├─ types.ts                shapes, colors, and state catalogs
+│  ├─ props.ts                component props and imperative handle
 │  ├─ presets.ts              named looks and resolved configuration
 │  ├─ actions.ts              behaviour action catalog and runner
-│  ├─ useBlobMark.ts     React hook for state, presets, and actions
+│  ├─ useBlobMark.ts          React hook for state, presets, and actions
 │  ├─ vanilla.ts              React-free DOM mount controller
 │  ├─ avatar.css              component stylesheet
 │  ├─ stateModel.ts           agent facts to symbolic mark state
-│  ├─ animationClips.ts       clip profiles and state definitions
-│  ├─ shapeGeometry.ts        procedural shape paths and metrics
-│  ├─ motionEngine.ts         simplified behavioral motion renderer
 │  ├─ markEngine.ts           typed adapter for the standalone engine
-│  ├─ MarkCanvas.tsx          React lifecycle and browser attachment
-│  ├─ reconstruction/         motion primitives used by the fallback renderer
-│  ├─ lab/                    new forms, engine data notes, and lab tests
-│  └─ SvgMark.tsx         fallback UI and behavioural renderer
+│  └─ MarkCanvas.tsx          React lifecycle and browser attachment
 ├─ engine/                    standalone Mark engine runtime and typings
 ├─ App.tsx                    interactive demo control surface
 ├─ i18n.ts                    English and Chinese demo copy

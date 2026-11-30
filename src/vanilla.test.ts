@@ -16,7 +16,7 @@ describe("vanilla entry point", () => {
   it("stays free of React exports", () => {
     expect("useBlobMark" in vanilla).toBe(false);
     expect("BlobMark" in vanilla).toBe(false);
-    expect("SvgBlobMark" in vanilla).toBe(false);
+    expect("MarkMotionEngine" in vanilla).toBe(false);
   });
 
   it("fails with a clear message when there is no DOM", () => {

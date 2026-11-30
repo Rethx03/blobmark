@@ -8,11 +8,7 @@
 // ---- React components -------------------------------------------------------
 export { MarkCanvas, MarkCanvas as BlobMark } from "./MarkCanvas.js";
 export type { MarkCanvasProps } from "./MarkCanvas.js";
-export {
-  SvgMark,
-  SvgMark as SvgBlobMark,
-} from "./SvgMark.js";
-export type { BlobMarkHandle, MarkProps } from "./SvgMark.js";
+export type { BlobMarkHandle, MarkProps } from "./props.js";
 
 // ---- React hook ------------------------------------------------------------
 export { useBlobMark } from "./useBlobMark.js";
@@ -79,23 +75,11 @@ export type {
   BotShape,
   Face,
   MarkState,
-  MarkVisualState,
   Morph,
   TurnSettlement,
 } from "./types.js";
-export {
-  MOTION_CLIPS,
-  STANDARD_EASE,
-  STATE_DEFINITIONS,
-  clipProfile,
-} from "./animationClips.js";
-export type {
-  Ease,
-  MotionClip,
-  StateDefinition,
-} from "./animationClips.js";
 
-// ---- Engine and geometry primitives ---------------------------------------
+// ---- Engine primitives -----------------------------------------------------
 export {
   canonicalBody,
   createAppearance,
@@ -113,18 +97,3 @@ export {
   updateMarkEngine,
 } from "./markEngine.js";
 export type { MarkEngineOptions } from "./markEngine.js";
-export { MarkMotionEngine } from "./motionEngine.js";
-export type { MarkMotionInput } from "./motionEngine.js";
-export { getShapeExtent, getShapeGeometry } from "./shapeGeometry.js";
-export type { ShapeGeometry } from "./shapeGeometry.js";
-export {
-  LAB_FORMS,
-  buildFormPath,
-  getLabForm,
-  sampleLabRadius,
-} from "./lab/forms.js";
-export type {
-  LabForm,
-  LabFormEngine,
-  LabFormMetrics,
-} from "./lab/forms.js";

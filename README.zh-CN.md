@@ -41,8 +41,8 @@ Blobmark 是一个动态代理标志，同时也打包为 npm 库。包内直接
 npm install ../blobmark
 
 # 从打包好的 tarball 安装（无需访问 registry）
-npm pack                # 生成 blobmark-0.2.0.tgz
-npm install ./blobmark-0.2.0.tgz
+npm pack                # 生成 blobmark-0.3.0.tgz
+npm install ./blobmark-0.3.0.tgz
 
 # 发布到 registry 之后
 npm install blobmark
@@ -206,8 +206,6 @@ import {
   canonicalBody,
   createAppearance,
   createMarkEngine,
-  getShapeGeometry,
-  STATE_DEFINITIONS,
 } from "blobmark/vanilla";
 ```
 
@@ -220,17 +218,15 @@ import {
 | `blobmark/style.css` | 组件样式表                                               |
 
 构建自定义界面所需的目录数据都以值的形式导出：`SHAPE_OPTIONS`（28）、
-`COLOR_OPTIONS`（11 + 色值）、`MARK_STATE_GROUPS`（59）、`STATE_DEFINITIONS`、
-`MOTION_CLIPS`、`ACTIVITY_TO_STATE` 和 `listMarkStates()`。
+`COLOR_OPTIONS`（11 + 色值）、`MARK_STATE_GROUPS`（59）、
+`ACTIVITY_TO_STATE` 和 `listMarkStates()`。
 
 ### 服务端渲染
 
-`BlobMark` 只在浏览器里运行真实引擎；服务端渲染时会输出带尺寸的宿主元素，在
-客户端水合后开始绘制。如果需要服务端直接输出完整 SVG，请使用
-`SvgBlobMark`（行为回退渲染器），它在服务端就能生成完整的 SVG 标记。
-
-在 React Server Component 框架里，请把 `BlobMark` 放在客户端组件中使用；预设、
-动作、目录数据和 `deriveMarkState` 等纯数据导出不依赖浏览器，可以在服务端直接使用。
+`BlobMark` 只在浏览器里运行引擎；服务端渲染时会输出带尺寸的宿主元素，在客户端
+水合后开始绘制。在 React Server Component 框架里，请把 `BlobMark` 放在客户端组件中
+使用；预设、动作、目录数据和 `deriveMarkState` 等纯数据导出不依赖浏览器，可以在
+服务端直接使用。
 
 ## 本地运行演示
 
@@ -278,21 +274,16 @@ src/
 ├─ vanilla.ts                 无 React 包入口
 ├─ avatar/
 │  ├─ index.ts                公共 API 汇总
-│  ├─ types.ts                形状、颜色、状态和帧类型
+│  ├─ types.ts                形状、颜色与状态目录
+│  ├─ props.ts                组件属性与命令式句柄
 │  ├─ presets.ts              命名形象预设与解析后的配置
 │  ├─ actions.ts              行为动作目录与执行器
-│  ├─ useBlobMark.ts     状态、预设、动作的 React Hook
+│  ├─ useBlobMark.ts          状态、预设、动作的 React Hook
 │  ├─ vanilla.ts              无 React 的 DOM 挂载控制器
 │  ├─ avatar.css              组件样式表
 │  ├─ stateModel.ts           代理事实到符号化标志状态的推导
-│  ├─ animationClips.ts       动画片段配置与状态定义
-│  ├─ shapeGeometry.ts        程序化形状路径与尺寸参数
-│  ├─ motionEngine.ts         简化行为渲染器的运动核心
 │  ├─ markEngine.ts           独立引擎的类型化适配层
-│  ├─ MarkCanvas.tsx          React 生命周期与浏览器绑定
-│  ├─ reconstruction/         备用渲染器使用的动作原语
-│  ├─ lab/                    新形象、引擎数据说明与测试
-│  └─ SvgMark.tsx         备用界面与行为渲染器
+│  └─ MarkCanvas.tsx          React 生命周期与浏览器绑定
 ├─ engine/                    独立 Mark 引擎运行时与类型
 ├─ App.tsx                    交互式演示控制界面
 ├─ i18n.ts                    中英文演示文案

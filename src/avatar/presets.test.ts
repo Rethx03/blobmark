@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { STATE_DEFINITIONS } from "./animationClips.js";
 import {
   AVATAR_PRESETS,
   DEFAULT_AVATAR_CONFIG,
@@ -21,7 +20,6 @@ describe("avatar presets", () => {
       expect(shapeIds.has(preset.shape), `${preset.id}: shape`).toBe(true);
       expect(colorIds.has(preset.color), `${preset.id}: color`).toBe(true);
       expect(stateIds.has(preset.state), `${preset.id}: state`).toBe(true);
-      expect(STATE_DEFINITIONS[preset.state], `${preset.id}: clips`).toBeDefined();
       if (preset.colorHex !== undefined) {
         expect(preset.colorHex, `${preset.id}: hex`).toMatch(/^#[0-9a-f]{6}$/i);
       }

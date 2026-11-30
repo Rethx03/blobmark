@@ -5,7 +5,7 @@ import {
   type AvatarActionId,
   type AvatarActionRunner,
 } from "./actions.js";
-import type { BlobMarkHandle } from "./SvgMark.js";
+import type { BlobMarkHandle } from "./props.js";
 import type { MarkCanvasProps } from "./MarkCanvas.js";
 import {
   createAvatarConfig,

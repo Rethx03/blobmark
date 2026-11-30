@@ -1,3 +1,4 @@
+import { MARK_STATE_GROUPS } from "./types.js";
 import type {
   ActivityVerb,
   AgentFacts,
@@ -72,65 +73,7 @@ export const deriveMarkState = (
   return "idle";
 };
 
-export const listMarkStates = (): MarkState[] => {
-  const seen = new Set<MarkState>();
-  // Keep this explicit so the order mirrors the UI groups.
-  const values: MarkState[] = [
-    "idle",
-    "listening",
-    "thinking",
-    "streaming",
-    "searching",
-    "reading",
-    "working",
-    "coding",
-    "running",
-    "computing",
-    "controlling",
-    "waiting",
-    "blocked",
-    "finished",
-    "failed",
-    "sleeping",
-    "waking",
-    "happy",
-    "excited",
-    "laughing",
-    "proud",
-    "curious",
-    "playful",
-    "shy",
-    "surprised",
-    "suspicious",
-    "angry",
-    "confused",
-    "sad",
-    "drowsy",
-    "bored",
-    "scared",
-    "celebrate",
-    "approving",
-    "orbit",
-    "radar",
-    "progress",
-    "spawning",
-    "loading",
-    "dictating",
-    "sending",
-    "receiving",
-    "uploading",
-    "writing",
-    "alerting",
-    "bouncing",
-    "powering-down",
-    "humming",
-    "notifying",
-    "dragging",
-    "logo",
-    "showcase",
-    "turntable",
-  ];
-  for (const state of values) seen.add(state);
-  return [...seen];
-};
+/** Every playable state, in the order the UI groups present them. */
+export const listMarkStates = (): MarkState[] =>
+  MARK_STATE_GROUPS.flatMap((group) => group.states);
 

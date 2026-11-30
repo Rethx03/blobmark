@@ -625,10 +625,6 @@ h1 {
     gap: 15px;
   }
 
-  .stage-footer > div:nth-child(2) {
-    display: none;
-  }
-
   .shape-grid {
     grid-template-columns: repeat(6, 1fr);
   }

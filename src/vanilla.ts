@@ -71,23 +71,11 @@ export type {
   BotShape,
   Face,
   MarkState,
-  MarkVisualState,
   Morph,
   TurnSettlement,
 } from "./avatar/types.js";
-export {
-  MOTION_CLIPS,
-  STANDARD_EASE,
-  STATE_DEFINITIONS,
-  clipProfile,
-} from "./avatar/animationClips.js";
-export type {
-  Ease,
-  MotionClip,
-  StateDefinition,
-} from "./avatar/animationClips.js";
 
-// ---- Engine, motion, and geometry primitives ------------------------------
+// ---- Engine primitives -----------------------------------------------------
 export {
   canonicalBody,
   createAppearance,
@@ -105,18 +93,3 @@ export {
   updateMarkEngine,
 } from "./avatar/markEngine.js";
 export type { MarkEngineOptions } from "./avatar/markEngine.js";
-export { MarkMotionEngine } from "./avatar/motionEngine.js";
-export type { MarkMotionInput } from "./avatar/motionEngine.js";
-export { getShapeExtent, getShapeGeometry } from "./avatar/shapeGeometry.js";
-export type { ShapeGeometry } from "./avatar/shapeGeometry.js";
-export {
-  LAB_FORMS,
-  buildFormPath,
-  getLabForm,
-  sampleLabRadius,
-} from "./avatar/lab/forms.js";
-export type {
-  LabForm,
-  LabFormEngine,
-  LabFormMetrics,
-} from "./avatar/lab/forms.js";

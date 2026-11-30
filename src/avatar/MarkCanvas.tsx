@@ -10,16 +10,12 @@ import {
   updateMarkEngine,
   type MarkEngineOptions,
 } from "./markEngine.js";
-import type { BlobMarkHandle, MarkProps } from "./SvgMark.js";
+import type { BlobMarkHandle, MarkProps } from "./props.js";
 
 const IDLE_SETTLE_MS = 1_400;
 
-export interface MarkCanvasProps
-  extends Omit<MarkProps, "onFrame" | "settleIdle"> {
-  readonly settleIdle?: boolean;
-  readonly ariaLabel?: string;
-  readonly colorHex?: string;
-}
+/** Props of the engine-backed mark component. */
+export type MarkCanvasProps = MarkProps;
 
 const makeId = (rawId: string): string =>
   `motion-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;

@@ -181,34 +181,3 @@ export interface AgentFacts {
   readonly currentActivity?: { readonly verb: ActivityVerb } | null;
   readonly lastTurnSettlement?: TurnSettlement | null;
 }
-
-export interface MarkVisualState {
-  readonly color: BotColor;
-  readonly shape: BotShape;
-  readonly previousShape?: BotShape | null;
-  readonly shapeBlend: number;
-  readonly state: MarkState;
-  readonly face: Face;
-  readonly previousFace: Face;
-  readonly faceBlend: number;
-  readonly morph: Morph | null;
-  readonly morphAmount: number;
-  readonly morphClock: number;
-  readonly morphActive: boolean;
-  readonly clip: string;
-  readonly motionTime: number;
-  readonly spin: number;
-  readonly blink: number;
-  readonly gazeX: number;
-  readonly gazeY: number;
-  readonly offsetX: number;
-  readonly offsetY: number;
-  readonly rotationX: number;
-  readonly rotationY: number;
-  readonly rotationZ: number;
-  readonly scaleX: number;
-  readonly scaleY: number;
-  readonly zoom: number;
-  readonly isPaused: boolean;
-}
-
