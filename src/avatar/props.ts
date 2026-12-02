@@ -1,3 +1,4 @@
+import type { EyeConfig } from "./eyes.js";
 import type { BotColor, BotShape, MarkState } from "./types.js";
 
 /**
@@ -19,6 +20,14 @@ export interface MarkProps {
   readonly color?: BotColor;
   /** Custom `#rrggbb` ink that overrides `color`. */
   readonly colorHex?: string;
+  /**
+   * Eye treatment: transparent cut-outs (default) or a painted fill.
+   *
+   * ```tsx
+   * <BlobMark {...config} eyes={{ mode: "fill", color: "#ffd166" }} />
+   * ```
+   */
+  readonly eyes?: EyeConfig;
   /** Rendered size in CSS pixels. Defaults to 240. */
   readonly size?: number;
   /** Freeze the current pose. */

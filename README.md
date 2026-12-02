@@ -127,9 +127,20 @@ const config: AvatarConfig = createAvatarConfig({
 <BlobMark {...config} />;
 ```
 
-Available configuration: `state`, `shape`, `color`, `colorHex`, `size`,
+Available configuration: `state`, `shape`, `color`, `colorHex`, `eyes`, `size`,
 `paused`, `followPointer`, `settleIdle`, `maxFrameRate` (`30 | 60`), and
 `reducedMotion`.
+
+Eyes are transparent cut-outs by default. They can also be painted, with an
+optional `#rrggbb` color (white when omitted):
+
+```tsx
+// Transparent cut-outs: the surface behind the mark shows through.
+<BlobMark {...config} eyes={{ mode: "cutout" }} />;
+
+// Painted eyes, defaulting to white.
+<BlobMark {...config} eyes={{ mode: "fill", color: "#ffd166" }} />;
+```
 
 ### Behaviour actions
 

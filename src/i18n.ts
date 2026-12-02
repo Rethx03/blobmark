@@ -29,6 +29,13 @@ interface CopySet {
   readonly variantCount: (count: number) => string;
   readonly ink: string;
   readonly customColor: string;
+  readonly eyes: string;
+  readonly eyeStyle: string;
+  readonly eyeStyleDescription: string;
+  readonly eyeCutout: string;
+  readonly eyeFill: string;
+  readonly eyeColor: string;
+  readonly eyeColorDescription: string;
   readonly runtime: string;
   readonly runtimeStatus: {
     readonly static: string;
@@ -69,6 +76,13 @@ const EN: CopySet = {
   variantCount: (count) => `${count} variants`,
   ink: "INK",
   customColor: "Custom color",
+  eyes: "EYES",
+  eyeStyle: "Eye style",
+  eyeStyleDescription: "Transparent holes or a painted fill.",
+  eyeCutout: "Transparent",
+  eyeFill: "Fill",
+  eyeColor: "Eye color",
+  eyeColorDescription: "Paint used by filled eyes.",
   runtime: "RUNTIME",
   runtimeStatus: {
     static: "static",
@@ -217,6 +231,13 @@ const ZH: CopySet = {
   variantCount: (count) => `共 ${count} 种`,
   ink: "墨水",
   customColor: "自定义颜色",
+  eyes: "眼睛",
+  eyeStyle: "眼睛样式",
+  eyeStyleDescription: "透明镂空，或填充颜色。",
+  eyeCutout: "透明",
+  eyeFill: "填充",
+  eyeColor: "眼睛颜色",
+  eyeColorDescription: "填充模式下使用的颜色。",
   runtime: "运行时",
   runtimeStatus: {
     static: "静态",

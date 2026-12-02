@@ -6,12 +6,15 @@ import {
 } from "react";
 import {
   COLOR_OPTIONS,
+  DEFAULT_EYE_COLOR,
   MARK_STATE_GROUPS,
   MarkCanvas,
   SHAPE_OPTIONS,
   type BotColor,
   type BotShape,
   type BlobMarkHandle,
+  type EyeConfig,
+  type EyeMode,
   type MarkState,
 } from "./index.js";
 import {
@@ -24,11 +27,13 @@ import {
 const ShapeGlyph = ({
   ariaLabel,
   colorHex,
+  eyes,
   shape,
   color,
 }: {
   readonly ariaLabel: string;
   readonly colorHex?: string;
+  readonly eyes: EyeConfig;
   readonly shape: BotShape;
   readonly color: BotColor;
 }) => (
@@ -36,6 +41,7 @@ const ShapeGlyph = ({
     ariaLabel={ariaLabel}
     color={color}
     colorHex={colorHex}
+    eyes={eyes}
     followPointer={false}
     paused
     reducedMotion
@@ -60,6 +66,8 @@ export default function App() {
   const [shape, setShape] = useState<BotShape>("blob");
   const [color, setColor] = useState<BotColor>("blue");
   const [customColor, setCustomColor] = useState<string | null>(null);
+  const [eyeMode, setEyeMode] = useState<EyeMode>("cutout");
+  const [eyeColor, setEyeColor] = useState(DEFAULT_EYE_COLOR);
   const [paused, setPaused] = useState(initialPaused);
   const [followPointer, setFollowPointer] = useState(true);
   const [settleIdle, setSettleIdle] = useState(true);
@@ -91,6 +99,8 @@ export default function App() {
   const paletteColorHex =
     COLOR_OPTIONS.find(({ id }) => id === color)?.hex ?? "#1084fe";
   const effectiveColorHex = customColor ?? paletteColorHex;
+  const eyes: EyeConfig =
+    eyeMode === "fill" ? { mode: "fill", color: eyeColor } : { mode: "cutout" };
   const activeStates = MARK_STATE_GROUPS[activeGroup]?.states ?? MARK_STATE_GROUPS[0].states;
   const runtimeStatus = reducedMotion
     ? copy.runtimeStatus.static
@@ -156,6 +166,7 @@ export default function App() {
                 ariaLabel={`${copy.markLabel}: ${copy.states[state]}`}
                 color={color}
                 colorHex={customColor ?? undefined}
+                eyes={eyes}
                 followPointer={followPointer}
                 maxFrameRate={maxFrameRate}
                 paused={paused}
@@ -299,6 +310,7 @@ export default function App() {
                     ariaLabel={`${copy.markLabel}: ${copy.states.idle}`}
                     color={color}
                     colorHex={customColor ?? undefined}
+                    eyes={eyes}
                     shape={candidate.id}
                   />
                 </button>
@@ -344,6 +356,63 @@ export default function App() {
                 />
               </label>
             </div>
+          </section>
+
+          <section className="panel settings-panel">
+            <div className="panel-heading">
+              <span className="micro-label">{copy.eyes}</span>
+              <span>{eyeMode === "fill" ? copy.eyeFill : copy.eyeCutout}</span>
+            </div>
+            <div className="range-row">
+              <span>
+                <strong>{copy.eyeStyle}</strong>
+                <small>{copy.eyeStyleDescription}</small>
+              </span>
+              <div
+                aria-label={copy.eyeStyle}
+                className="segmented"
+                role="group"
+              >
+                <button
+                  aria-pressed={eyeMode === "cutout"}
+                  className={eyeMode === "cutout" ? "active" : undefined}
+                  onClick={() => setEyeMode("cutout")}
+                  type="button"
+                >
+                  {copy.eyeCutout}
+                </button>
+                <button
+                  aria-pressed={eyeMode === "fill"}
+                  className={eyeMode === "fill" ? "active" : undefined}
+                  onClick={() => setEyeMode("fill")}
+                  type="button"
+                >
+                  {copy.eyeFill}
+                </button>
+              </div>
+            </div>
+            {eyeMode === "fill" && (
+              <div className="range-row">
+                <span>
+                  <strong>{copy.eyeColor}</strong>
+                  <small>{copy.eyeColorDescription}</small>
+                </span>
+                <label
+                  className="color-picker active"
+                  style={{ background: eyeColor }}
+                  title={`${copy.eyeColor}: ${eyeColor.toUpperCase()}`}
+                >
+                  <input
+                    aria-label={copy.eyeColor}
+                    onChange={(event) =>
+                      setEyeColor(event.currentTarget.value)
+                    }
+                    type="color"
+                    value={eyeColor}
+                  />
+                </label>
+              </div>
+            )}
           </section>
 
         </aside>

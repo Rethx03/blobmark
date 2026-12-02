@@ -77,6 +77,10 @@ export const useBlobMark = (
     ...configInput
   } = options;
 
+  const eyeMode = configInput.eyes?.mode;
+  const eyeColor =
+    configInput.eyes?.mode === "fill" ? configInput.eyes.color : undefined;
+
   const config = useMemo(
     () => createAvatarConfig(configInput),
     // The config input is a flat bag of primitives.
@@ -93,6 +97,8 @@ export const useBlobMark = (
       configInput.settleIdle,
       configInput.maxFrameRate,
       configInput.reducedMotion,
+      eyeColor,
+      eyeMode,
     ],
   );
 

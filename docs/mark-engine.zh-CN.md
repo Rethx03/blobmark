@@ -118,6 +118,28 @@ value += (target - value) * alpha
 
 眨眼过程中收到的新表情请求会在眼睛重新打开后执行。
 
+## 眼睛外观
+
+`createAppearance(ink, eyeFill?)` 的第二个参数控制眼睛的绘制方式：
+
+| 调用 | `cutout` | 效果 |
+| --- | ---: | --- |
+| `createAppearance("#1084fe")` | `true` | 透明：眼睛是身体上的洞，透出背后的界面 |
+| `createAppearance("#1084fe", "#ffffff")` | `false` | 填充：身体保持实心，眼睛用该颜色绘制 |
+
+公开组件把这一层包装成 `eyes` 配置：
+
+```tsx
+// 默认：透明镂空
+<BlobMark {...config} eyes={{ mode: "cutout" }} />
+
+// 填充；颜色可省略，默认 #ffffff
+<BlobMark {...config} eyes={{ mode: "fill", color: "#ffd166" }} />
+```
+
+引擎内部把填充色放在 `MarkAppearance.spotPaint`，场景投影据此在
+`cutout`（洞/遮罩）与填充（body 裁剪后绘制眼睛）之间切换。
+
 ## Morph Spring
 
 Morph 使用半隐式 spring：
@@ -144,7 +166,7 @@ x += v * dt
 场景投影负责：
 
 - 球体与异形身体；
-- cutout 眼睛和 painted 装饰；
+- cutout / filled 眼睛和 painted 装饰；
 - 眼睛 capsule；
 - morph 圆环、粒子、轨迹和头身分离；
 - 多 body 权重混合。

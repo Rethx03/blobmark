@@ -1,3 +1,4 @@
+import { DEFAULT_EYE_CONFIG, type EyeConfig } from "./eyes.js";
 import type { BotColor, BotShape, MarkState } from "./types.js";
 
 /**
@@ -19,6 +20,8 @@ export interface AvatarPresetDefinition {
   readonly color: BotColor;
   /** Optional custom ink color that overrides the palette color. */
   readonly colorHex?: string;
+  /** Optional eye treatment; transparent cut-outs when omitted. */
+  readonly eyes?: EyeConfig;
   /** Initial motion state. */
   readonly state: MarkState;
 }
@@ -148,6 +151,8 @@ export interface AvatarConfig {
   readonly shape: BotShape;
   readonly color: BotColor;
   readonly colorHex?: string;
+  /** Eye treatment; `{ mode: "cutout" }` when not configured. */
+  readonly eyes: EyeConfig;
   readonly size: number;
   readonly paused: boolean;
   readonly followPointer: boolean;
@@ -160,6 +165,7 @@ export const DEFAULT_AVATAR_CONFIG: AvatarConfig = {
   state: "idle",
   shape: "blob",
   color: "blue",
+  eyes: DEFAULT_EYE_CONFIG,
   size: 240,
   paused: false,
   followPointer: true,
@@ -191,6 +197,7 @@ export const createAvatarConfig = (
     shape: input.shape ?? preset?.shape ?? DEFAULT_AVATAR_CONFIG.shape,
     color: input.color ?? preset?.color ?? DEFAULT_AVATAR_CONFIG.color,
     colorHex: input.colorHex ?? preset?.colorHex,
+    eyes: input.eyes ?? preset?.eyes ?? DEFAULT_AVATAR_CONFIG.eyes,
     size: input.size ?? DEFAULT_AVATAR_CONFIG.size,
     paused: input.paused ?? DEFAULT_AVATAR_CONFIG.paused,
     followPointer:

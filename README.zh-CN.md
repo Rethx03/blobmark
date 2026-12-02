@@ -125,8 +125,18 @@ const config: AvatarConfig = createAvatarConfig({
 <BlobMark {...config} />;
 ```
 
-可配置项：`state`、`shape`、`color`、`colorHex`、`size`、`paused`、
+可配置项：`state`、`shape`、`color`、`colorHex`、`eyes`、`size`、`paused`、
 `followPointer`、`settleIdle`、`maxFrameRate`（`30 | 60`）、`reducedMotion`。
+
+眼睛默认是透明镂空，也可以填充颜色；颜色可省略，默认白色：
+
+```tsx
+// 透明镂空：透出标志背后的界面。
+<BlobMark {...config} eyes={{ mode: "cutout" }} />;
+
+// 填充眼睛，默认白色。
+<BlobMark {...config} eyes={{ mode: "fill", color: "#ffd166" }} />;
+```
 
 ### 行为动作
 

@@ -33,6 +33,12 @@ export type {
   AvatarPresetDefinition,
   AvatarPresetId,
 } from "./presets.js";
+export {
+  DEFAULT_EYE_COLOR,
+  DEFAULT_EYE_CONFIG,
+  resolveEyeColor,
+} from "./eyes.js";
+export type { EyeConfig, EyeMode } from "./eyes.js";
 
 // ---- Behaviour actions -----------------------------------------------------
 export {

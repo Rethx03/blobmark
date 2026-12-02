@@ -64,6 +64,15 @@ describe("avatar presets", () => {
     expect(overridden.colorHex).toBe("#123456");
   });
 
+  it("defaults to cut-out eyes and accepts a fill override", () => {
+    expect(createAvatarConfig().eyes).toEqual({ mode: "cutout" });
+
+    const filled = createAvatarConfig({
+      eyes: { mode: "fill", color: "#ffd166" },
+    });
+    expect(filled.eyes).toEqual({ mode: "fill", color: "#ffd166" });
+  });
+
   it("returns a complete config with no preset", () => {
     expect(createAvatarConfig()).toEqual(DEFAULT_AVATAR_CONFIG);
     expect(createAvatarConfig({ color: "red" })).toEqual({
