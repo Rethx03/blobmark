@@ -228,6 +228,31 @@ import {
 使用；预设、动作、目录数据和 `deriveMarkState` 等纯数据导出不依赖浏览器，可以在
 服务端直接使用。
 
+### 从 0.2.x 升级
+
+0.3.0 移除了可读重建版渲染器，所有界面统一由独立 Mark 引擎绘制。被移除的导出及
+替代方式：
+
+| 0.3.0 中移除                                                                                                | 替代方式                                                   |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `SvgBlobMark`、`SvgMark`                                                                                    | `BlobMark`（引擎驱动）                                     |
+| `MarkMotionEngine`、`MarkMotionInput`                                                                       | 无，运动逻辑内置在 `createMarkEngine` 里                   |
+| `MOTION_CLIPS`、`STATE_DEFINITIONS`、`STANDARD_EASE`、`clipProfile`、`Ease`、`MotionClip`、`StateDefinition` | 无，片段与状态表属于引擎内部数据，不是公开 API             |
+| `MarkProps.onFrame` 及其载荷类型 `MarkVisualState`                                                          | 无逐帧回调，改用 `useBlobMark` 或自行传入 `state` 驱动状态 |
+| `getShapeGeometry`、`getShapeExtent`、`ShapeGeometry`                                                       | 无，身体几何由引擎自行生成                                 |
+| `LAB_FORMS`、`getLabForm`、`buildFormPath`、`sampleLabRadius`、`LabForm`、`LabFormEngine`、`LabFormMetrics` | 无，实验行为属于引擎数据                                   |
+| `Face`、`Morph` 类型                                                                                        | 无，表情与 morph 由引擎内部管理                            |
+
+重建版、实验形态与动画片段层整体移除。上表覆盖 0.2.x 从包入口（`blobmark` /
+`blobmark/vanilla`）导出过的全部被删名字；`reconstruction/` 等内部模块从未经入口
+暴露，其中的工具函数随整层一并删除，因此未逐条列出。`MarkProps` 与
+`BlobMarkHandle` 没有被删除：它们在 0.2.x 由 `SvgMark.tsx` 声明，现在放在
+`props.ts`。
+
+数据类导出（`MARK_STATE_GROUPS`、`listMarkStates()`、预设、动作、
+`deriveMarkState`）与引擎原语（`createMarkEngine`、`canonicalBody`、
+`createAppearance`、`defaultFill`）不受影响。
+
 ## 本地运行演示
 
 ```bash

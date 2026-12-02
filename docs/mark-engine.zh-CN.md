@@ -38,6 +38,9 @@ deltaSeconds <= 0.1
 
 状态定义包含：
 
+> 下面片段中的 `Face`、`Morph`、`State` 是引擎内部命名示意，不是本包的公开导出；
+> 对外公开的状态联合类型是 `MarkState`，引擎输入接收的是 `state: string`。
+
 ```ts
 {
   clips: string[];

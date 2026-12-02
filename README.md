@@ -237,6 +237,33 @@ Component frameworks, use `BlobMark` inside a client component.
 The data exports (presets, actions, catalogs, `deriveMarkState`) have no browser
 dependency and are safe to use on the server.
 
+### Migrating from 0.2.x
+
+0.3.0 deletes the readable reconstruction renderer, so every surface now draws
+through the standalone Mark engine. Removed exports and their replacements:
+
+| Removed in 0.3.0                                                                                            | What to use instead                                              |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `SvgBlobMark`, `SvgMark`                                                                                    | `BlobMark`, which is engine-backed                               |
+| `MarkMotionEngine`, `MarkMotionInput`                                                                       | none: motion is internal to `createMarkEngine`                   |
+| `MOTION_CLIPS`, `STATE_DEFINITIONS`, `STANDARD_EASE`, `clipProfile`, `Ease`, `MotionClip`, `StateDefinition` | none: clips and states are engine data, not public API           |
+| `MarkProps.onFrame`, and its payload type `MarkVisualState`                                                 | no per-frame callback: drive state with `useBlobMark` or `state` |
+| `getShapeGeometry`, `getShapeExtent`, `ShapeGeometry`                                                       | none: bodies come from the engine's own geometry                 |
+| `LAB_FORMS`, `getLabForm`, `buildFormPath`, `sampleLabRadius`, `LabForm`, `LabFormEngine`, `LabFormMetrics` | none: lab behaviours are engine data                             |
+| `Face`, `Morph` types                                                                                       | none: the engine owns faces and morphs internally                |
+
+The reconstruction, lab, and animation-clip layer went with them. The table
+covers every removed name that 0.2.x exported from the package entries
+(`blobmark` and `blobmark/vanilla`). `reconstruction/` and the other internal
+modules were never reachable through an entry point, so their helper exports
+went away with the layer without being listed one by one. `MarkProps` and
+`BlobMarkHandle` were not removed: `SvgMark.tsx` declared them in 0.2.x, and
+they now live in `props.ts`.
+
+The data exports (`MARK_STATE_GROUPS`, `listMarkStates()`, presets, actions,
+`deriveMarkState`) and the engine primitives (`createMarkEngine`,
+`canonicalBody`, `createAppearance`, `defaultFill`) are unchanged.
+
 ## Run the demo locally
 
 ```bash
