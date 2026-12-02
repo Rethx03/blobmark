@@ -3,7 +3,9 @@ import {
   ACTIVITY_TO_STATE,
   SETTLEMENT_VISIBLE_MS,
   deriveMarkState,
+  listMarkStates,
 } from "./stateModel.js";
+import { MARK_STATE_GROUPS } from "./types.js";
 
 describe("deriveMarkState", () => {
   it("defaults to idle", () => {
@@ -57,6 +59,17 @@ describe("deriveMarkState", () => {
         settledAtMs + SETTLEMENT_VISIBLE_MS,
       ),
     ).toBe("idle");
+  });
+
+  it("lists every grouped state exactly once", () => {
+    const states = listMarkStates();
+
+    expect(new Set(states).size).toBe(states.length);
+    for (const group of MARK_STATE_GROUPS) {
+      for (const state of group.states) {
+        expect(states).toContain(state);
+      }
+    }
   });
 
   it("uses surface facts only while the primary agent is idle", () => {

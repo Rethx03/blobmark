@@ -73,7 +73,13 @@ export const deriveMarkState = (
   return "idle";
 };
 
-/** Every playable state, in the order the UI groups present them. */
-export const listMarkStates = (): MarkState[] =>
-  MARK_STATE_GROUPS.flatMap((group) => group.states);
+/**
+ * Every playable state, deduplicated, in the order the UI groups present them.
+ *
+ * Deduplication is deliberate: a state promoted from `Lab` into a product group
+ * may briefly appear in both, and the UI iterates this list directly.
+ */
+export const listMarkStates = (): MarkState[] => [
+  ...new Set(MARK_STATE_GROUPS.flatMap((group) => group.states)),
+];
 

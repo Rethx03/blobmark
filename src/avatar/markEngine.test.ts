@@ -11,6 +11,8 @@ import {
   updateMarkEngine,
   type MarkEngineOptions,
 } from "./markEngine.js";
+import { listMarkStates } from "./stateModel.js";
+import type { MarkState } from "./types.js";
 
 const options: MarkEngineOptions = {
   id: "mark-engine-test",
@@ -23,6 +25,18 @@ const options: MarkEngineOptions = {
   reducedMotion: false,
   maxFrameRate: 60,
 };
+
+const probeOptions = (state: MarkState): MarkEngineOptions => ({
+  id: `probe-${state}`,
+  shape: "blob",
+  color: "blue",
+  state,
+  size: 96,
+  paused: true,
+  followPointer: false,
+  reducedMotion: true,
+  maxFrameRate: 30,
+});
 
 describe("Mark engine", () => {
   it("maps the public shape names to engine bodies", () => {
@@ -67,5 +81,31 @@ describe("Mark engine", () => {
       state: "idle",
     });
     expect(Object.keys(direct).sort()).toEqual(Object.keys(engine).sort());
+  });
+
+  // The catalog is typed, so TypeScript cannot prove the engine implements it.
+  // These are the cross-layer guards: every advertised state must build and
+  // switch through the same adapter `MarkCanvas` uses.
+  it("builds an engine for every state in the public catalog", () => {
+    const states = listMarkStates();
+    expect(states.length).toBeGreaterThan(0);
+
+    for (const state of states) {
+      expect(
+        () => createMarkEngineForOptions(probeOptions(state)),
+        state,
+      ).not.toThrow();
+    }
+  });
+
+  it("switches to every state in the public catalog", () => {
+    const engine = createMarkEngineForOptions(probeOptions("idle"));
+
+    for (const state of listMarkStates()) {
+      expect(
+        () => engine.update(updateMarkEngine(probeOptions(state))),
+        state,
+      ).not.toThrow();
+    }
   });
 });

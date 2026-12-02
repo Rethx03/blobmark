@@ -8,11 +8,7 @@ import {
   listAvatarActions,
   resolveAvatarAction,
 } from "./actions.js";
-import { MARK_STATE_GROUPS, type MarkState } from "./types.js";
-
-const stateIds = new Set<string>(
-  MARK_STATE_GROUPS.flatMap((group) => group.states),
-);
+import type { MarkState } from "./types.js";
 
 describe("avatar actions", () => {
   beforeEach(() => {
@@ -23,13 +19,15 @@ describe("avatar actions", () => {
     vi.useRealTimers();
   });
 
-  it("only reference states the renderer knows", () => {
+  it("defines timed steps for every action", () => {
     for (const action of listAvatarActions()) {
       expect(action.steps.length, action.id).toBeGreaterThan(0);
       expect(action.labelZh.length, action.id).toBeGreaterThan(0);
       for (const step of action.steps) {
-        expect(stateIds.has(step.state), `${action.id}: ${step.state}`).toBe(true);
-        expect(step.durationMs ?? DEFAULT_ACTION_STEP_MS).toBeGreaterThan(0);
+        expect(
+          step.durationMs ?? DEFAULT_ACTION_STEP_MS,
+          `${action.id}: ${step.state}`,
+        ).toBeGreaterThan(0);
       }
     }
   });
