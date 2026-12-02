@@ -73,9 +73,7 @@ export type {
   AgentFacts,
   BotColor,
   BotShape,
-  Face,
   MarkState,
-  Morph,
   TurnSettlement,
 } from "./types.js";
 

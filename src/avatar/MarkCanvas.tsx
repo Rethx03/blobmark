@@ -14,7 +14,12 @@ import type { BlobMarkHandle, MarkProps } from "./props.js";
 
 const IDLE_SETTLE_MS = 1_400;
 
-/** Props of the engine-backed mark component. */
+/**
+ * Props of the engine-backed mark component.
+ *
+ * `MarkProps` in `props.ts` is the canonical definition; this alias only keeps
+ * code that types against the component module compiling.
+ */
 export type MarkCanvasProps = MarkProps;
 
 const makeId = (rawId: string): string =>

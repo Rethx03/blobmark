@@ -69,9 +69,7 @@ export type {
   AgentFacts,
   BotColor,
   BotShape,
-  Face,
   MarkState,
-  Morph,
   TurnSettlement,
 } from "./avatar/types.js";
 

@@ -126,31 +126,6 @@ export const MARK_STATE_GROUPS = [
 
 export type MarkState = (typeof MARK_STATE_GROUPS)[number]["states"][number];
 
-export type Face =
-  | "neutral"
-  | "happy"
-  | "calm"
-  | "sleepy"
-  | "surprised"
-  | "inspecting"
-  | "squinted"
-  | "wink";
-
-export type Morph =
-  | "thinking"
-  | "orbit"
-  | "radar"
-  | "progress"
-  | "spawning"
-  | "dictating"
-  | "sending"
-  | "receiving"
-  | "uploading"
-  | "writing"
-  | "alerting"
-  | "bouncing"
-  | "powering-down";
-
 export type ActivityVerb =
   | "thinking"
   | "searching"

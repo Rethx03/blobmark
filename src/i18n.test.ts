@@ -8,8 +8,6 @@ describe("interface translations", () => {
       expect(Object.keys(COPY[language].states)).toEqual(Object.keys(COPY.en.states));
       expect(Object.keys(COPY[language].shapes)).toEqual(Object.keys(COPY.en.shapes));
       expect(Object.keys(COPY[language].colors)).toEqual(Object.keys(COPY.en.colors));
-      expect(Object.keys(COPY[language].faces)).toEqual(Object.keys(COPY.en.faces));
-      expect(Object.keys(COPY[language].morphs)).toEqual(Object.keys(COPY.en.morphs));
     }
   });
 

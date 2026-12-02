@@ -2,9 +2,7 @@ import {
   MARK_STATE_GROUPS,
   type BotColor,
   type BotShape,
-  type Face,
   type MarkState,
-  type Morph,
 } from "./avatar/types.js";
 
 export type Language = "en" | "zh";
@@ -49,8 +47,6 @@ interface CopySet {
   readonly states: Readonly<Record<MarkState, string>>;
   readonly shapes: Readonly<Record<BotShape, string>>;
   readonly colors: Readonly<Record<BotColor, string>>;
-  readonly faces: Readonly<Record<Face, string>>;
-  readonly morphs: Readonly<Record<Morph, string>>;
 }
 
 const EN: CopySet = {
@@ -199,31 +195,6 @@ const EN: CopySet = {
     magenta: "Magenta",
     gray: "Gray",
   },
-  faces: {
-    neutral: "Neutral",
-    happy: "Happy",
-    calm: "Calm",
-    sleepy: "Sleepy",
-    surprised: "Surprised",
-    inspecting: "Inspecting",
-    squinted: "Squinted",
-    wink: "Wink",
-  },
-  morphs: {
-    thinking: "Thinking",
-    orbit: "Orbit",
-    radar: "Radar",
-    progress: "Progress",
-    spawning: "Spawning",
-    dictating: "Dictating",
-    sending: "Sending",
-    receiving: "Receiving",
-    uploading: "Uploading",
-    writing: "Writing",
-    alerting: "Alerting",
-    bouncing: "Bouncing",
-    "powering-down": "Powering Down",
-  },
 };
 
 const ZH: CopySet = {
@@ -371,31 +342,6 @@ const ZH: CopySet = {
     violet: "紫色",
     magenta: "洋红",
     gray: "灰色",
-  },
-  faces: {
-    neutral: "中性",
-    happy: "开心",
-    calm: "平静",
-    sleepy: "困倦",
-    surprised: "惊讶",
-    inspecting: "审视",
-    squinted: "眯眼",
-    wink: "眨眼",
-  },
-  morphs: {
-    thinking: "思考",
-    orbit: "环绕",
-    radar: "雷达",
-    progress: "进度",
-    spawning: "生成中",
-    dictating: "听写",
-    sending: "发送",
-    receiving: "接收",
-    uploading: "上传",
-    writing: "书写",
-    alerting: "提示",
-    bouncing: "弹跳",
-    "powering-down": "关机",
   },
 };
 
