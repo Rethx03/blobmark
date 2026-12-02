@@ -108,6 +108,7 @@ export const mountBlobMark = (
     shape: config.shape,
     color: config.color,
     colorHex: config.colorHex,
+    eyes: config.eyes,
     state: config.state,
     size: config.size,
     paused: config.paused,

@@ -33,4 +33,12 @@ describe("package surface", () => {
     expect(typeof api.canonicalBody).toBe("function");
     expect(api.defaultFill).toBeGreaterThan(0);
   });
+
+  it("exports the eye configuration helpers", () => {
+    expect(api.DEFAULT_EYE_CONFIG).toEqual({ mode: "cutout" });
+    expect(api.DEFAULT_EYE_COLOR).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(api.resolveEyeColor({ mode: "fill", color: "#ffd166" })).toBe(
+      "#ffd166",
+    );
+  });
 });

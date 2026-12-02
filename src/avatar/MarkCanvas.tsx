@@ -10,6 +10,7 @@ import {
   updateMarkEngine,
   type MarkEngineOptions,
 } from "./markEngine.js";
+import { DEFAULT_EYE_CONFIG } from "./eyes.js";
 import type { BlobMarkHandle, MarkProps } from "./props.js";
 
 const IDLE_SETTLE_MS = 1_400;
@@ -34,6 +35,7 @@ export const MarkCanvas = forwardRef<
     shape = "blob",
     color = "blue",
     colorHex,
+    eyes = DEFAULT_EYE_CONFIG,
     size = 240,
     paused = false,
     followPointer = true,
@@ -60,6 +62,7 @@ export const MarkCanvas = forwardRef<
     shape,
     color,
     colorHex,
+    eyes,
     state,
     size,
     paused: paused || reducedMotion,
@@ -68,6 +71,10 @@ export const MarkCanvas = forwardRef<
     maxFrameRate,
   };
   latestRef.current = currentOptions;
+  // The engine input is rebuilt each render; depend on the eye primitives so an
+  // inline `eyes` object does not retrigger the update effect.
+  const eyeMode = eyes.mode;
+  const eyeColor = eyes.mode === "fill" ? eyes.color : undefined;
 
   if (engineRef.current === null) {
     engineRef.current = createMarkEngineForOptions(currentOptions);
@@ -136,6 +143,8 @@ export const MarkCanvas = forwardRef<
   }, [
     color,
     colorHex,
+    eyeColor,
+    eyeMode,
     followPointer,
     maxFrameRate,
     paused,

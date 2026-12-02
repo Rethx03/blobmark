@@ -54,6 +54,25 @@ describe("Mark engine", () => {
     expect(createAppearance("#1084fe", "#ffffff").spotPaint).toBe("#ffffff");
   });
 
+  it("maps eye configuration onto the engine appearance", () => {
+    const cutout = updateMarkEngine(options).appearance;
+    expect(cutout?.cutout).toBe(true);
+    expect(cutout?.spotPaint).toBeUndefined();
+
+    const filled = updateMarkEngine({
+      ...options,
+      eyes: { mode: "fill", color: "#ffd166" },
+    }).appearance;
+    expect(filled?.cutout).toBe(false);
+    expect(filled?.spotPaint).toBe("#ffd166");
+
+    const defaultFillColor = updateMarkEngine({
+      ...options,
+      eyes: { mode: "fill" },
+    }).appearance;
+    expect(defaultFillColor?.spotPaint).toBe("#ffffff");
+  });
+
   it("resolves preset and custom ink colors", () => {
     expect(resolveColorHex("blue", "#12ab9f")).toBe("#12ab9f");
     expect(resolveColorHex("blue", "invalid")).toBe("#1084fe");

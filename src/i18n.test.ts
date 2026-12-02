@@ -16,4 +16,14 @@ describe("interface translations", () => {
     expect(COPY.zh.shapes.squircle).toBe("圆角方形");
     expect(COPY.zh.colors.violet).toBe("紫色");
   });
+
+  it("covers both eye modes in each language", () => {
+    for (const language of ["en", "zh"] as const) {
+      expect(COPY[language].eyeCutout.length).toBeGreaterThan(0);
+      expect(COPY[language].eyeFill.length).toBeGreaterThan(0);
+      expect(COPY[language].eyeColor.length).toBeGreaterThan(0);
+    }
+    expect(COPY.zh.eyeCutout).toBe("透明");
+    expect(COPY.zh.eyeFill).toBe("填充");
+  });
 });

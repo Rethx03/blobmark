@@ -8,6 +8,7 @@ import {
 } from "../engine/mark-engine.js";
 import type { BotColor, BotShape } from "./types.js";
 import { COLOR_OPTIONS } from "./types.js";
+import { resolveEyeColor, type EyeConfig } from "./eyes.js";
 
 export type {
   MarkAppearance,
@@ -20,6 +21,8 @@ export interface MarkEngineOptions {
   readonly shape: BotShape;
   readonly color: BotColor;
   readonly colorHex?: string;
+  /** Eye treatment; transparent cut-outs when omitted. */
+  readonly eyes?: EyeConfig;
   readonly state: string;
   readonly size: number;
   readonly paused: boolean;
@@ -41,7 +44,10 @@ export const resolveColorHex = (
 const toEngineInput = (options: MarkEngineOptions): MarkEngineInput => ({
   id: options.id,
   body: canonicalBody(options.shape),
-  appearance: createAppearance(resolveColorHex(options.color, options.colorHex)),
+  appearance: createAppearance(
+    resolveColorHex(options.color, options.colorHex),
+    resolveEyeColor(options.eyes),
+  ),
   state: options.state,
   size: options.size,
   fill: defaultFill,
