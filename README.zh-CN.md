@@ -41,8 +41,8 @@ Blobmark 是一个动态代理标志，同时也打包为 npm 库。包内直接
 npm install ../blobmark
 
 # 从打包好的 tarball 安装（无需访问 registry）
-npm pack                # 生成 blobmark-0.3.0.tgz
-npm install ./blobmark-0.3.0.tgz
+npm pack                # 生成 blobmark-0.4.0.tgz
+npm install ./blobmark-0.4.0.tgz
 
 # 发布到 registry 之后
 npm install blobmark

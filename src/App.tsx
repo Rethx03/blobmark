@@ -419,7 +419,7 @@ export default function App() {
       </section>
 
       <footer className="footer">
-        <span>blobmark · v0.3.0</span>
+        <span>blobmark · v0.4.0</span>
       </footer>
     </main>
   );

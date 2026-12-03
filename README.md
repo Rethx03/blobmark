@@ -43,8 +43,8 @@ The package is consumed like any other dependency. Three ways to install it:
 npm install ../blobmark
 
 # From a packed tarball (works without a registry)
-npm pack                # creates blobmark-0.3.0.tgz
-npm install ./blobmark-0.3.0.tgz
+npm pack                # creates blobmark-0.4.0.tgz
+npm install ./blobmark-0.4.0.tgz
 
 # From a registry, after publishing
 npm install blobmark
