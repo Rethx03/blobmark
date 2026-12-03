@@ -97,7 +97,7 @@ hiccup     : clips [Hiccup_A],    face surprised,  hold 1,   next idle
 ## 三、实测（真实引擎，`createMotionCore` + `createStateGraph` + `renderMarkScene`）
 
 28 个身体全部渲染成功，每个都是 3 条 path + 1 个 mask + 2 只眼（pumpkin 5 条，sphere 1 条）。
-引擎总数为 **28 个身体 / 43 个片段 / 65 个状态**。
+引擎总数为 **28 个身体 / 44 个片段 / 66 个状态**。
 
 新增的 6 个状态由 `markEngine.test.ts` 的“每个目录状态都能创建并切换”用例覆盖；
 动作时长与 `holdSeconds` 对齐（pulsing 2.2s、disagreeing 1.4s、peeking 2.4s、

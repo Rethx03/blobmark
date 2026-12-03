@@ -2131,6 +2131,114 @@ var __labEase = [.42, 0, .58, 1],
         ease: __labEase
       }]
     }
+  },
+  {
+    name: `Dizzy_A`,
+    duration: 1.8,
+    body: `sphere`,
+    squashAnchor: 0,
+    workArea: {
+      start: 0,
+      end: 1.8
+    },
+    inspect: {
+      bias: -1,
+      follow: !0
+    },
+    tracks: {
+      position: [{
+        t: 0,
+        v: [0, 0],
+        ease: __labEase
+      }, {
+        t: .225,
+        v: [.02, .01],
+        ease: __labEase
+      }, {
+        t: .45,
+        v: [0, -.015],
+        ease: __labEase
+      }, {
+        t: .675,
+        v: [-.02, .01],
+        ease: __labEase
+      }, {
+        t: .9,
+        v: [0, 0],
+        ease: __labEase
+      }, {
+        t: 1.125,
+        v: [.02, -.01],
+        ease: __labEase
+      }, {
+        t: 1.35,
+        v: [0, .015],
+        ease: __labEase
+      }, {
+        t: 1.575,
+        v: [-.02, -.01],
+        ease: __labEase
+      }, {
+        t: 1.8,
+        v: [0, 0],
+        ease: __labEase
+      }],
+      rotation: [{
+        t: 0,
+        v: [0, 0, 0],
+        ease: __labEase
+      }, {
+        t: .225,
+        v: [6, 14, 8],
+        ease: __labEase
+      }, {
+        t: .45,
+        v: [0, 0, 15],
+        ease: __labEase
+      }, {
+        t: .675,
+        v: [-6, -14, 8],
+        ease: __labEase
+      }, {
+        t: .9,
+        v: [-8, 0, 0],
+        ease: __labEase
+      }, {
+        t: 1.125,
+        v: [-6, 14, -8],
+        ease: __labEase
+      }, {
+        t: 1.35,
+        v: [0, 0, -15],
+        ease: __labEase
+      }, {
+        t: 1.575,
+        v: [6, -14, -8],
+        ease: __labEase
+      }, {
+        t: 1.8,
+        v: [0, 0, 0],
+        ease: __labEase
+      }],
+      scale: [{
+        t: 0,
+        v: [.6],
+        ease: __labEase
+      }, {
+        t: 1.8,
+        v: [.6],
+        ease: __labEase
+      }],
+      expression: [{
+        t: .45,
+        v: `blink`,
+        ease: __labEase
+      }, {
+        t: 1.35,
+        v: `blink`,
+        ease: __labEase
+      }]
+    }
   }
 ];
 var Aa = [{
@@ -4233,6 +4341,12 @@ var Aa = [{
       face: `surprised`,
       next: `idle`,
       holdSeconds: 1
+    },
+    dizzy: {
+      clips: [`Dizzy_A`],
+      face: `squinted`,
+      next: `idle`,
+      holdSeconds: 1.8
     }
   },
   Pa = new Map(Aa.map(e => [e.name, e]));

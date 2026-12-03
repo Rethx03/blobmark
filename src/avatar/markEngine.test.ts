@@ -191,5 +191,8 @@ describe("Mark engine", () => {
 
     const hiccup = sampleMotion("hiccup", 0.8);
     expect(peak(hiccup, (frame) => frame.squash[0])).toBeGreaterThan(1.1);
+
+    const dizzy = sampleMotion("dizzy", 1.8);
+    expect(peak(dizzy, rotationAngle)).toBeGreaterThan(10);
   });
 });

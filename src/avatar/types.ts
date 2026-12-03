@@ -84,6 +84,7 @@ export const MARK_STATE_GROUPS = [
       "suspicious",
       "angry",
       "confused",
+      "dizzy",
       "sad",
       "drowsy",
       "bored",

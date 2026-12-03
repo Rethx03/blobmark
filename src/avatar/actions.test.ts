@@ -33,7 +33,7 @@ describe("avatar actions", () => {
   });
 
   it("ships actions for the new engine behaviours", () => {
-    expect(listAvatarActions()).toHaveLength(20);
+    expect(listAvatarActions()).toHaveLength(21);
     const expected: ReadonlyArray<readonly [string, MarkState]> = [
       ["pulse", "pulsing"],
       ["disagree", "disagreeing"],
@@ -41,6 +41,7 @@ describe("avatar actions", () => {
       ["present", "presenting"],
       ["float", "floating"],
       ["hiccup", "hiccup"],
+      ["dizzy", "dizzy"],
     ];
     for (const [id, state] of expected) {
       expect(resolveAvatarAction(id).steps[0].state, id).toBe(state);

@@ -188,6 +188,13 @@ export const AVATAR_ACTIONS = {
     descriptionZh: "突然一顿，再惊讶地眨眼。",
     steps: [step("hiccup", 1000)],
   },
+  dizzy: {
+    label: "Dizzy",
+    labelZh: "眩晕",
+    description: "Wobble in a slow circle until the world settles.",
+    descriptionZh: "原地打转摇晃，等世界重新稳定下来。",
+    steps: [step("dizzy", 1800)],
+  },
 } as const satisfies Record<string, AvatarActionDefinition>;
 
 export type AvatarActionId = keyof typeof AVATAR_ACTIONS;
