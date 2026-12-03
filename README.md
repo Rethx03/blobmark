@@ -145,8 +145,22 @@ optional `#rrggbb` color (white when omitted):
 ### Behaviour actions
 
 Actions are short motion sequences with timing. The runner plays them on top of
-the resting state and returns to the state that was active before the action
-started, so an agent-driven state never gets lost.
+the resting state and returns to the resting state when it ends, so an
+agent-driven state never gets lost.
+
+While an action is playing it outranks every other state source. A changed
+`state` option or a new `facts`-derived state during playback becomes the new
+resting state and is applied when the action ends, instead of cancelling it. An
+action that declares `returnState` makes that state the new resting state.
+`avatar.setState(...)` and `avatar.stop()` still cancel immediately.
+
+These precedence rules belong to `useBlobMark`; `mountBlobMark` keeps its own
+`config.state` as the base state.
+
+The controller returned by `useBlobMark` is stable across renders, so depending
+on it (or on `avatar.play`) is safe. Do not call `play` from an effect that
+depends on `avatar.state`, `avatar.activeAction`, or `avatar.props`: those change
+while an action plays, so the effect would replay it.
 
 ```ts
 import { AVATAR_ACTIONS, actionDurationMs, resolveAvatarAction } from "blobmark";

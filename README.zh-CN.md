@@ -18,7 +18,7 @@ Blobmark 是一个动态代理标志，同时也打包为 npm 库。包内直接
 - 实验：幽灵/饼干两个身体，打喷嚏/发抖/伸懒腰/打盹/踱步/眨眼六个行为
 - 11 种预设墨水颜色及自定义十六进制颜色
 - 10 套命名形象预设，组合形状、墨水颜色与入场状态
-- 14 个行为动作，带时序、可串联，并会自动回到起始状态
+- 14 个行为动作，带时序、可串联，并会自动回到静止状态
 - 同时提供 React 组件、React Hook 以及无需 React 的 DOM 挂载控制器
 - 状态动画片段、面部预设、形态效果和桥接过渡
 - 指针跟随视线、眨眼、挤压、上下浮动、旋转及戳动效果
@@ -141,7 +141,18 @@ const config: AvatarConfig = createAvatarConfig({
 ### 行为动作
 
 行为动作是一串带时序的动作状态。执行器会在当前静止状态之上播放动作，结束后回到
-动作开始前的状态，因此代理驱动的状态不会丢失。
+静止状态，因此代理驱动的状态不会丢失。
+
+动作播放期间优先级最高。播放过程中 `state` 变化或 facts 推导出的状态变化，会成为新的
+静止状态并在动作结束后生效，而不会打断动作；动作若显式声明了 `returnState`，该状态
+会成为新的静止状态。`avatar.setState(...)` 和 `avatar.stop()` 仍然会立即取消动作。
+
+这套优先级规则属于 `useBlobMark`；`mountBlobMark` 仍然以自身的 `config.state` 作为
+基准状态。
+
+`useBlobMark` 返回的控制器对象在多次渲染之间保持稳定，依赖它（或 `avatar.play`）是
+安全的。但不要把 `play` 放在依赖 `avatar.state`、`avatar.activeAction` 或 `avatar.props`
+的 effect 里：这些值在动作播放期间会变化，effect 会反复重播动作。
 
 ```ts
 import { AVATAR_ACTIONS, actionDurationMs, resolveAvatarAction } from "blobmark";
