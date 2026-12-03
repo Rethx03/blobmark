@@ -37,6 +37,8 @@ interface CopySet {
   readonly eyeColor: string;
   readonly eyeColorDescription: string;
   readonly runtime: string;
+  readonly expandPanel: string;
+  readonly collapsePanel: string;
   readonly runtimeStatus: {
     readonly static: string;
     readonly paused: string;
@@ -84,6 +86,8 @@ const EN: CopySet = {
   eyeColor: "Eye color",
   eyeColorDescription: "Paint used by filled eyes.",
   runtime: "RUNTIME",
+  expandPanel: "Expand panel",
+  collapsePanel: "Collapse panel",
   runtimeStatus: {
     static: "static",
     paused: "paused",
@@ -245,6 +249,8 @@ const ZH: CopySet = {
   eyeColor: "眼睛颜色",
   eyeColorDescription: "填充模式下使用的颜色。",
   runtime: "运行时",
+  expandPanel: "展开面板",
+  collapsePanel: "收起面板",
   runtimeStatus: {
     static: "静态",
     paused: "已暂停",

@@ -1,6 +1,8 @@
 import {
   type CSSProperties,
+  type ReactNode,
   useEffect,
+  useId,
   useRef,
   useState,
 } from "react";
@@ -51,6 +53,51 @@ const ShapeGlyph = ({
     state="idle"
   />
 );
+
+const Panel = ({
+  children,
+  className,
+  collapseLabel,
+  expandLabel,
+  meta,
+  title,
+}: {
+  readonly children: ReactNode;
+  readonly className?: string;
+  readonly collapseLabel: string;
+  readonly expandLabel: string;
+  readonly meta?: ReactNode;
+  readonly title: string;
+}) => {
+  const [open, setOpen] = useState(true);
+  const bodyId = useId();
+
+  return (
+    <section
+      className={["panel", className, open ? null : "is-collapsed"]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <button
+        aria-controls={bodyId}
+        aria-expanded={open}
+        aria-label={`${open ? collapseLabel : expandLabel}: ${title}`}
+        className="panel-heading"
+        onClick={() => setOpen((value) => !value)}
+        type="button"
+      >
+        <span className="micro-label">{title}</span>
+        <span className="panel-heading-meta">
+          {meta}
+          <span aria-hidden="true" className="panel-chevron" />
+        </span>
+      </button>
+      <div className="panel-body" id={bodyId} inert={!open}>
+        <div className="panel-body-inner">{children}</div>
+      </div>
+    </section>
+  );
+};
 
 const initialPaused = (): boolean =>
   typeof window !== "undefined" &&
@@ -193,11 +240,13 @@ export default function App() {
             </div>
           </section>
 
-          <section className="panel settings-panel">
-            <div className="panel-heading">
-              <span className="micro-label">{copy.runtime}</span>
-              <span>{runtimeStatus}</span>
-            </div>
+          <Panel
+            className="settings-panel"
+            collapseLabel={copy.collapsePanel}
+            expandLabel={copy.expandPanel}
+            meta={runtimeStatus}
+            title={copy.runtime}
+          >
             <label className="toggle-row">
               <span>
                 <strong>{copy.pauseMotion}</strong>
@@ -253,15 +302,16 @@ export default function App() {
                 </button>
               </div>
             </div>
-          </section>
+          </Panel>
         </div>
 
         <aside className="control-column">
-          <section className="panel">
-            <div className="panel-heading">
-              <span className="micro-label">{copy.stateLibrary}</span>
-              <span>{copy.stateCount(activeStates.length)}</span>
-            </div>
+          <Panel
+            collapseLabel={copy.collapsePanel}
+            expandLabel={copy.expandPanel}
+            meta={copy.stateCount(activeStates.length)}
+            title={copy.stateLibrary}
+          >
             <div className="tabs" role="tablist">
               {MARK_STATE_GROUPS.map((group, index) => (
                 <button
@@ -288,13 +338,14 @@ export default function App() {
                 </button>
               ))}
             </div>
-          </section>
+          </Panel>
 
-          <section className="panel">
-            <div className="panel-heading">
-              <span className="micro-label">{copy.bodyShape}</span>
-              <span>{copy.variantCount(SHAPE_OPTIONS.length)}</span>
-            </div>
+          <Panel
+            collapseLabel={copy.collapsePanel}
+            expandLabel={copy.expandPanel}
+            meta={copy.variantCount(SHAPE_OPTIONS.length)}
+            title={copy.bodyShape}
+          >
             <div className="shape-grid">
               {SHAPE_OPTIONS.map((candidate) => (
                 <button
@@ -316,13 +367,14 @@ export default function App() {
                 </button>
               ))}
             </div>
-          </section>
+          </Panel>
 
-          <section className="panel">
-            <div className="panel-heading">
-              <span className="micro-label">{copy.ink}</span>
-              <span>{customColor?.toUpperCase() ?? copy.colors[color]}</span>
-            </div>
+          <Panel
+            collapseLabel={copy.collapsePanel}
+            expandLabel={copy.expandPanel}
+            meta={customColor?.toUpperCase() ?? copy.colors[color]}
+            title={copy.ink}
+          >
             <div className="palette">
               {COLOR_OPTIONS.map((candidate) => (
                 <button
@@ -356,13 +408,15 @@ export default function App() {
                 />
               </label>
             </div>
-          </section>
+          </Panel>
 
-          <section className="panel settings-panel">
-            <div className="panel-heading">
-              <span className="micro-label">{copy.eyes}</span>
-              <span>{eyeMode === "fill" ? copy.eyeFill : copy.eyeCutout}</span>
-            </div>
+          <Panel
+            className="settings-panel"
+            collapseLabel={copy.collapsePanel}
+            expandLabel={copy.expandPanel}
+            meta={eyeMode === "fill" ? copy.eyeFill : copy.eyeCutout}
+            title={copy.eyes}
+          >
             <div className="range-row">
               <span>
                 <strong>{copy.eyeStyle}</strong>
@@ -413,7 +467,7 @@ export default function App() {
                 </label>
               </div>
             )}
-          </section>
+          </Panel>
 
         </aside>
       </section>
