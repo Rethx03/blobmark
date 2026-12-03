@@ -107,6 +107,45 @@ describe("avatar actions", () => {
     expect(runner.isPlaying()).toBe(false);
   });
 
+  it("asks for the return state when the action does not declare one", () => {
+    const states: MarkState[] = [];
+    let resting: MarkState = "working";
+    const runner = createAvatarActionRunner({
+      getBaseState: () => resting,
+      getReturnState: () => resting,
+      setState: (state) => states.push(state),
+    });
+
+    runner.play("nod");
+    // The resting state moves on while the action is still playing.
+    resting = "streaming";
+    vi.advanceTimersByTime(AVATAR_ACTIONS.nod.steps[0].durationMs ?? 0);
+
+    expect(states).toEqual(["approving", "streaming"]);
+  });
+
+  it("prefers an explicit returnState over the resting state", () => {
+    const states: MarkState[] = [];
+    const runner = createAvatarActionRunner({
+      getBaseState: () => "working",
+      getReturnState: () => "streaming",
+      setState: (state) => states.push(state),
+    });
+
+    runner.play({
+      id: "greet",
+      label: "Custom",
+      labelZh: "自定义",
+      description: "Custom action",
+      descriptionZh: "自定义动作",
+      steps: [{ state: "happy", durationMs: 100 }],
+      returnState: "sleeping",
+    });
+    vi.advanceTimersByTime(100);
+
+    expect(states).toEqual(["happy", "sleeping"]);
+  });
+
   it("stops on request, restoring the base state by default", () => {
     const states: MarkState[] = [];
     const runner = createAvatarActionRunner({

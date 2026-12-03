@@ -30,6 +30,13 @@ export interface UseBlobMarkOptions extends AvatarConfigInput {
   readonly ariaLabel?: string;
 }
 
+/**
+ * Controller returned by `useBlobMark`.
+ *
+ * The object is stable for the lifetime of the mounted hook, so it can be kept
+ * in dependency arrays; `state`, `activeAction`, `props`, and `config` read the
+ * latest values.
+ */
 export interface BlobMarkController {
   /** Attach to the mark: `<BlobMark {...avatar.props} ref={avatar.ref} />`. */
   readonly props: MarkCanvasProps;
@@ -62,8 +69,12 @@ const resolveInitialState = (input: UseBlobMarkOptions): MarkState =>
  * State precedence, from strongest to weakest:
  * 1. a running behaviour action (it returns to the state below when done);
  * 2. the `facts`-derived state, when facts are provided;
- * 3. the `state` option, re-applied whenever it changes;
+ * 3. the `state` option, applied when it changes;
  * 4. the preset entrance state, or `idle`.
+ *
+ * A change to 2 or 3 while an action plays updates the resting state instead of
+ * cancelling the action; `setState()` and `stop()` cancel immediately. An action
+ * that declares `returnState` makes it the new resting state when it ends.
  */
 export const useBlobMark = (
   options: UseBlobMarkOptions = {},
@@ -106,18 +117,38 @@ export const useBlobMark = (
   const [activeAction, setActiveAction] = useState<AvatarAction | null>(null);
   const ref = useRef<BlobMarkHandle | null>(null);
   const stateRef = useRef(state);
+  /**
+   * The state the mark should rest in: the newest `state` option, derived
+   * facts, the last manual `setState`, or the `returnState` an action declared
+   * when it finished. A running action only borrows the stage, so the resting
+   * state is tracked while it plays and re-applied when it ends instead of
+   * cancelling it.
+   */
+  const restingStateRef = useRef<MarkState>(state);
   const actionRef = useRef<AvatarAction | null>(null);
+  const activeActionRef = useRef<AvatarAction | null>(activeAction);
   const factsRef = useRef(facts);
   const surfaceFactsRef = useRef(surfaceFacts);
   const runnerRef = useRef<AvatarActionRunner | null>(null);
 
   stateRef.current = state;
+  activeActionRef.current = activeAction;
   factsRef.current = facts;
   surfaceFactsRef.current = surfaceFacts;
 
+  const applyRestingState = useCallback((): void => {
+    const resting = restingStateRef.current;
+    if (resting === stateRef.current) return;
+    stateRef.current = resting;
+    setState(resting);
+  }, []);
+
   if (runnerRef.current === null) {
     runnerRef.current = createAvatarActionRunner({
-      getBaseState: () => stateRef.current,
+      getBaseState: () => restingStateRef.current,
+      // The resting state can move while the action plays, so the runner asks
+      // for it again when the action finishes.
+      getReturnState: () => restingStateRef.current,
       setState: (next) => {
         stateRef.current = next;
         setState(next);
@@ -127,31 +158,50 @@ export const useBlobMark = (
       },
       onStart: (action) => {
         actionRef.current = action;
+        activeActionRef.current = action;
         setActiveAction(action);
       },
-      onFinish: () => {
+      onFinish: (action) => {
         actionRef.current = null;
+        activeActionRef.current = null;
         setActiveAction(null);
+        // The runner already applied the return state; an action that declares
+        // one makes it the new resting state for the following actions.
+        if (action.returnState !== undefined) {
+          restingStateRef.current = action.returnState;
+        }
       },
     });
   }
 
   useEffect(
     () => () => {
+      // `dispose()` only clears the runner's timers. StrictMode runs this
+      // cleanup on the simulated unmount while the hook state survives, so the
+      // action bookkeeping has to be dropped here as well: a stale non-null
+      // `actionRef` would block every resting-state update and freeze the mark
+      // on the action's first frame. On a real unmount React ignores the
+      // updates below.
       runnerRef.current?.dispose();
+      actionRef.current = null;
+      activeActionRef.current = null;
+      setActiveAction(null);
+      applyRestingState();
     },
-    [],
+    [applyRestingState],
   );
 
   const cancelActiveAction = useCallback(() => {
     runnerRef.current?.stop(false);
     actionRef.current = null;
+    activeActionRef.current = null;
     setActiveAction(null);
   }, []);
 
   const setStateManually = useCallback(
     (next: MarkState) => {
       cancelActiveAction();
+      restingStateRef.current = next;
       stateRef.current = next;
       setState(next);
     },
@@ -165,8 +215,12 @@ export const useBlobMark = (
   const stop = useCallback(() => {
     runnerRef.current?.stop();
     actionRef.current = null;
+    activeActionRef.current = null;
     setActiveAction(null);
-  }, []);
+    // `stop()` restores the state captured when the action started; prefer the
+    // newest resting state when the app moved on in the meantime.
+    applyRestingState();
+  }, [applyRestingState]);
 
   const poke = useCallback((kind: "spin" | "bounce", turns?: number) => {
     ref.current?.poke(kind, turns);
@@ -180,21 +234,24 @@ export const useBlobMark = (
   const explicitState = options.state;
 
   // Keep the hook usable as a controlled state manager: a changed `state`
-  // option is applied and cancels any action that was running.
+  // option becomes the resting state. A running action keeps the stage until
+  // it ends, matching the documented precedence (an action outranks `state`).
   useEffect(() => {
     if (explicitState === undefined) return;
-    cancelActiveAction();
+    restingStateRef.current = explicitState;
+    if (actionRef.current !== null) return;
     stateRef.current = explicitState;
     setState(explicitState);
-  }, [cancelActiveAction, explicitState]);
+  }, [explicitState]);
 
   const derive = useCallback(() => {
-    if (actionRef.current !== null) return;
     const next = deriveMarkState(
       factsRef.current,
       Date.now(),
       surfaceFactsRef.current ?? null,
     );
+    restingStateRef.current = next;
+    if (actionRef.current !== null) return;
     if (next === stateRef.current) return;
     stateRef.current = next;
     setState(next);
@@ -215,17 +272,48 @@ export const useBlobMark = (
     () => ({ ...config, state, className, ariaLabel }),
     [ariaLabel, className, config, state],
   );
+  const propsRef = useRef(props);
+  const configRef = useRef(config);
+  propsRef.current = props;
+  configRef.current = config;
 
-  return {
-    props,
-    ref,
-    config,
-    state,
-    setState: setStateManually,
-    play,
-    stop,
-    activeAction,
-    poke,
-    restart,
-  };
+  // The controller is stable for the lifetime of the mounted hook: it is held
+  // in a ref (not in `useMemo`, whose cache React may discard) and rebuilt only
+  // if one of the callbacks below changes identity, so it can never keep a
+  // stale closure. The value fields are getters over the current refs.
+  const controllerRef = useRef<BlobMarkController | null>(null);
+  const controllerCallbacksRef = useRef<readonly unknown[] | null>(null);
+  const controllerCallbacks = [play, poke, ref, restart, setStateManually, stop];
+  const previousCallbacks = controllerCallbacksRef.current;
+  const callbacksChanged =
+    previousCallbacks === null ||
+    controllerCallbacks.some(
+      (callback, index) => !Object.is(callback, previousCallbacks[index]),
+    );
+
+  if (controllerRef.current === null || callbacksChanged) {
+    controllerRef.current = {
+      get props() {
+        return propsRef.current;
+      },
+      ref,
+      get config() {
+        return configRef.current;
+      },
+      get state() {
+        return stateRef.current;
+      },
+      setState: setStateManually,
+      play,
+      stop,
+      get activeAction() {
+        return activeActionRef.current;
+      },
+      poke,
+      restart,
+    };
+    controllerCallbacksRef.current = controllerCallbacks;
+  }
+
+  return controllerRef.current;
 };

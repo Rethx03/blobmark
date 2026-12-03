@@ -17,7 +17,11 @@ export interface AvatarActionDefinition {
   readonly description: string;
   readonly descriptionZh: string;
   readonly steps: readonly AvatarActionStep[];
-  /** State to return to when the action ends. Defaults to the state before it started. */
+  /**
+   * State to return to when the action ends. When omitted, `getReturnState`
+   * decides if the runner is given one; otherwise the action returns to the
+   * base state captured when it started.
+   */
   readonly returnState?: MarkState;
 }
 
@@ -177,9 +181,19 @@ const toAction = (input: AvatarActionId | AvatarAction | string): AvatarAction =
   typeof input === "string" ? resolveAvatarAction(input) : input;
 
 export interface AvatarActionRunnerOptions {
-  /** State the mark should return to when an action ends. */
+  /**
+   * Resting state captured when an action starts. `stop()` returns to it, and
+   * it is the last fallback when neither the action's `returnState` nor
+   * `getReturnState` provides a state.
+   */
   readonly getBaseState: () => MarkState;
   readonly setState: (state: MarkState) => void;
+  /**
+   * State to fall back to when a finished action does not declare
+   * `returnState`. Defaults to the state captured when the action started; pass
+   * this when the resting state can move while the action plays.
+   */
+  readonly getReturnState?: (action: AvatarAction) => MarkState;
   /** Called for steps that ask for an imperative accent. */
   readonly onEffect?: (effect: AvatarActionEffect) => void;
   readonly onStart?: (action: AvatarAction) => void;
@@ -231,7 +245,11 @@ export const createAvatarActionRunner = (
     if (runToken !== token) return;
     const currentStep = action.steps[index];
     if (currentStep === undefined) {
-      const returnState = action.returnState ?? baseState ?? options.getBaseState();
+      const returnState =
+        action.returnState ??
+        options.getReturnState?.(action) ??
+        baseState ??
+        options.getBaseState();
       reset(returnState);
       options.onFinish?.(action);
       return;
