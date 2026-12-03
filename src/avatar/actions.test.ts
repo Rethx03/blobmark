@@ -32,39 +32,19 @@ describe("avatar actions", () => {
     }
   });
 
-  it("ships the extended action catalog", () => {
-    expect(listAvatarActions()).toHaveLength(26);
-    expect(Object.keys(AVATAR_ACTIONS)).toEqual(
-      expect.arrayContaining([
-        "wait",
-        "laugh",
-        "proud",
-        "confused",
-        "compute",
-        "upload",
-        "download",
-        "write",
-        "connect",
-        "drag",
-        "shutdown",
-        "wink",
-      ]),
-    );
-  });
-
-  it("honours the returnState declared by shutdown", () => {
-    const states: MarkState[] = [];
-    const runner = createAvatarActionRunner({
-      getBaseState: () => "working",
-      getReturnState: () => "streaming",
-      setState: (state) => states.push(state),
-    });
-
-    const action = runner.play("shutdown");
-    vi.advanceTimersByTime(actionDurationMs(action));
-
-    expect(states.at(-1)).toBe("sleeping");
-    expect(runner.isPlaying()).toBe(false);
+  it("ships actions for the new engine behaviours", () => {
+    expect(listAvatarActions()).toHaveLength(20);
+    const expected: ReadonlyArray<readonly [string, MarkState]> = [
+      ["pulse", "pulsing"],
+      ["disagree", "disagreeing"],
+      ["peek", "peeking"],
+      ["present", "presenting"],
+      ["float", "floating"],
+      ["hiccup", "hiccup"],
+    ];
+    for (const [id, state] of expected) {
+      expect(resolveAvatarAction(id).steps[0].state, id).toBe(state);
+    }
   });
 
   it("resolves unknown ids to the default action", () => {

@@ -1654,7 +1654,8 @@ function __labClip(e, t, n = {}) {
     }
   };
 }
-var __labClips = [
+var __labEase = [.42, 0, .58, 1],
+  __labClips = [
   __labClip(`Sneeze_A`, .55, {
     pitch: -10,
     pitchWave: -1.5,
@@ -1736,7 +1737,401 @@ var __labClips = [
     wobble: .8,
     squash: .02,
     blinks: 0
-  })
+  }),
+  __labClip(`Float_A`, 3.2, {
+    pitch: -1,
+    pitchWave: 1.2,
+    tilt: 4,
+    bob: 1.6,
+    wobble: .45,
+    squash: .012,
+    blinks: 1,
+    yawWave: 3,
+    swayX: .03
+  }),
+  {
+    name: `Heartbeat_A`,
+    duration: 1.2,
+    body: `sphere`,
+    squashAnchor: 0,
+    workArea: {
+      start: 0,
+      end: 1.2
+    },
+    inspect: {
+      bias: -1,
+      follow: !0
+    },
+    tracks: {
+      position: [{
+        t: 0,
+        v: [0, 0],
+        ease: __labEase
+      }, {
+        t: 1.2,
+        v: [0, 0],
+        ease: __labEase
+      }],
+      rotation: [{
+        t: 0,
+        v: [0, 0, 0],
+        ease: __labEase
+      }, {
+        t: 1.2,
+        v: [0, 0, 0],
+        ease: __labEase
+      }],
+      scale: [{
+        t: 0,
+        v: [.6],
+        ease: __labEase
+      }, {
+        t: 1.2,
+        v: [.6],
+        ease: __labEase
+      }],
+      squash: [{
+        t: 0,
+        v: [1, 1],
+        ease: __labEase
+      }, {
+        t: .12,
+        v: [1.14, .86],
+        ease: __labEase
+      }, {
+        t: .26,
+        v: [1, 1],
+        ease: __labEase
+      }, {
+        t: .42,
+        v: [1.1, .9],
+        ease: __labEase
+      }, {
+        t: .58,
+        v: [1, 1],
+        ease: __labEase
+      }, {
+        t: 1.2,
+        v: [1, 1],
+        ease: __labEase
+      }],
+      expression: [{
+        t: .72,
+        v: `blink`,
+        ease: __labEase
+      }]
+    }
+  },
+  {
+    name: `Shake_A`,
+    duration: 1,
+    body: `sphere`,
+    squashAnchor: 0,
+    workArea: {
+      start: 0,
+      end: 1
+    },
+    inspect: {
+      bias: -1,
+      follow: !0
+    },
+    tracks: {
+      position: [{
+        t: 0,
+        v: [0, 0],
+        ease: __labEase
+      }, {
+        t: 1,
+        v: [0, 0],
+        ease: __labEase
+      }],
+      rotation: [{
+        t: 0,
+        v: [0, 0, 0],
+        ease: __labEase
+      }, {
+        t: .1,
+        v: [0, 14, 2],
+        ease: __labEase
+      }, {
+        t: .2,
+        v: [0, -14, -2],
+        ease: __labEase
+      }, {
+        t: .3,
+        v: [0, 12, 2],
+        ease: __labEase
+      }, {
+        t: .4,
+        v: [0, -12, -2],
+        ease: __labEase
+      }, {
+        t: .5,
+        v: [0, 9, 1.5],
+        ease: __labEase
+      }, {
+        t: .6,
+        v: [0, -9, -1.5],
+        ease: __labEase
+      }, {
+        t: .7,
+        v: [0, 6, 1],
+        ease: __labEase
+      }, {
+        t: .8,
+        v: [0, -6, -1],
+        ease: __labEase
+      }, {
+        t: .9,
+        v: [0, 3, .5],
+        ease: __labEase
+      }, {
+        t: 1,
+        v: [0, 0, 0],
+        ease: __labEase
+      }],
+      scale: [{
+        t: 0,
+        v: [.6],
+        ease: __labEase
+      }, {
+        t: 1,
+        v: [.6],
+        ease: __labEase
+      }],
+      expression: [{
+        t: .55,
+        v: `blink`,
+        ease: __labEase
+      }]
+    }
+  },
+  {
+    name: `Peek_A`,
+    duration: 2.4,
+    body: `sphere`,
+    squashAnchor: 0,
+    workArea: {
+      start: 0,
+      end: 2.4
+    },
+    inspect: {
+      bias: -1,
+      follow: !0
+    },
+    tracks: {
+      position: [{
+        t: 0,
+        v: [0, 0],
+        ease: __labEase
+      }, {
+        t: .6,
+        v: [.05, .01],
+        ease: __labEase
+      }, {
+        t: 1.8,
+        v: [.05, .01],
+        ease: __labEase
+      }, {
+        t: 2.4,
+        v: [0, 0],
+        ease: __labEase
+      }],
+      rotation: [{
+        t: 0,
+        v: [0, 0, 0],
+        ease: __labEase
+      }, {
+        t: .6,
+        v: [0, 28, 5],
+        ease: __labEase
+      }, {
+        t: 1.8,
+        v: [0, 28, 5],
+        ease: __labEase
+      }, {
+        t: 2.4,
+        v: [0, 0, 0],
+        ease: __labEase
+      }],
+      scale: [{
+        t: 0,
+        v: [.6],
+        ease: __labEase
+      }, {
+        t: 2.4,
+        v: [.6],
+        ease: __labEase
+      }],
+      expression: [{
+        t: 1.2,
+        v: `blink`,
+        ease: __labEase
+      }]
+    }
+  },
+  {
+    name: `Present_A`,
+    duration: 1.6,
+    body: `sphere`,
+    squashAnchor: 0,
+    workArea: {
+      start: 0,
+      end: 1.6
+    },
+    inspect: {
+      bias: -1,
+      follow: !0
+    },
+    tracks: {
+      position: [{
+        t: 0,
+        v: [0, 0],
+        ease: __labEase
+      }, {
+        t: .35,
+        v: [0, .02],
+        ease: __labEase
+      }, {
+        t: .8,
+        v: [0, -.01],
+        ease: __labEase
+      }, {
+        t: 1.6,
+        v: [0, 0],
+        ease: __labEase
+      }],
+      rotation: [{
+        t: 0,
+        v: [0, 0, 0],
+        ease: __labEase
+      }, {
+        t: .35,
+        v: [-10, 0, 0],
+        ease: __labEase
+      }, {
+        t: .8,
+        v: [6, 0, 0],
+        ease: __labEase
+      }, {
+        t: 1.6,
+        v: [0, 0, 0],
+        ease: __labEase
+      }],
+      scale: [{
+        t: 0,
+        v: [.6],
+        ease: __labEase
+      }, {
+        t: 1.6,
+        v: [.6],
+        ease: __labEase
+      }],
+      squash: [{
+        t: 0,
+        v: [1, 1],
+        ease: __labEase
+      }, {
+        t: .35,
+        v: [.96, 1.04],
+        ease: __labEase
+      }, {
+        t: .8,
+        v: [1.08, .92],
+        ease: __labEase
+      }, {
+        t: 1.6,
+        v: [1, 1],
+        ease: __labEase
+      }],
+      expression: [{
+        t: .8,
+        v: `blink`,
+        ease: __labEase
+      }]
+    }
+  },
+  {
+    name: `Hiccup_A`,
+    duration: .45,
+    body: `sphere`,
+    squashAnchor: 0,
+    workArea: {
+      start: 0,
+      end: .45
+    },
+    inspect: {
+      bias: -1,
+      follow: !0
+    },
+    tracks: {
+      position: [{
+        t: 0,
+        v: [0, 0],
+        ease: __labEase
+      }, {
+        t: .08,
+        v: [0, .03],
+        ease: __labEase
+      }, {
+        t: .2,
+        v: [0, 0],
+        ease: __labEase
+      }, {
+        t: .45,
+        v: [0, 0],
+        ease: __labEase
+      }],
+      rotation: [{
+        t: 0,
+        v: [0, 0, 0],
+        ease: __labEase
+      }, {
+        t: .08,
+        v: [10, 0, 0],
+        ease: __labEase
+      }, {
+        t: .2,
+        v: [-2, 0, 0],
+        ease: __labEase
+      }, {
+        t: .45,
+        v: [0, 0, 0],
+        ease: __labEase
+      }],
+      scale: [{
+        t: 0,
+        v: [.6],
+        ease: __labEase
+      }, {
+        t: .45,
+        v: [.6],
+        ease: __labEase
+      }],
+      squash: [{
+        t: 0,
+        v: [1, 1],
+        ease: __labEase
+      }, {
+        t: .08,
+        v: [1.12, .88],
+        ease: __labEase
+      }, {
+        t: .18,
+        v: [.98, 1.02],
+        ease: __labEase
+      }, {
+        t: .45,
+        v: [1, 1],
+        ease: __labEase
+      }],
+      expression: [{
+        t: .2,
+        v: `blink`,
+        ease: __labEase
+      }]
+    }
+  }
 ];
 var Aa = [{
     name: `Blocked_A`,
@@ -3806,6 +4201,38 @@ var Aa = [{
       clips: [`Wink_A`],
       face: `wink`,
       next: `idle`
+    },
+    pulsing: {
+      clips: [`Heartbeat_A`],
+      face: `calm`
+    },
+    disagreeing: {
+      clips: [`Shake_A`],
+      face: `squinted`,
+      next: `idle`,
+      holdSeconds: 1.4
+    },
+    peeking: {
+      clips: [`Peek_A`],
+      face: `inspecting`,
+      next: `idle`,
+      holdSeconds: 2.4
+    },
+    presenting: {
+      clips: [`Present_A`],
+      face: `happy`,
+      next: `idle`,
+      holdSeconds: 1.6
+    },
+    floating: {
+      clips: [`Float_A`],
+      face: `calm`
+    },
+    hiccup: {
+      clips: [`Hiccup_A`],
+      face: `surprised`,
+      next: `idle`,
+      holdSeconds: 1
     }
   },
   Pa = new Map(Aa.map(e => [e.name, e]));

@@ -1,7 +1,9 @@
-# Lab：新增的 2 个形象与 6 个行为
+# Lab：实验身体与 12 个行为
 
 这些不是"设计稿"，而是已经补进真实渲染器的数据：应用里的 `MarkCanvas` 会直接渲染它们，
-状态面板的 **Lab** 页签新增了行为，身体网格从 26 个变成 28 个。
+状态面板的 **Lab** 页签新增了行为，身体网格从 26 个变成 28 个。Lab 目前包含
+12 个状态：6 个沿用第一批生成器片段，6 个来自第二批（5 个手写关键帧加
+1 个生成器片段）。
 
 - 真实引擎渲染预览：[real-engine-preview.html](real-engine-preview.html)
 - 引擎数据：[`src/engine/mark-engine.js`](../../src/engine/mark-engine.js)
@@ -56,6 +58,31 @@ wink   : clips [Wink_A],       face wink,               next idle
 和原引擎切换片段的机制完全一致。`Pace_A` 的 `swayX` 让位置在 ±0.1 之间往返，
 `yawWave 16` 让身体朝行进方向侧转。
 
+### 2.1 第二批动作片段
+
+随后又补了 6 个动作片段：5 个手写关键帧（`Heartbeat_A`、`Shake_A`、`Peek_A`、
+`Present_A`、`Hiccup_A`）和 1 个生成器片段（`Float_A`），都使用同一套轨道格式：
+
+```text
+Heartbeat_A 1.2s  两次 squash 心跳（1.14/0.86、1.10/0.90）
+Shake_A     1.0s  yaw ±14° 快速左右摇头
+Peek_A      2.4s  yaw 28° + x .05 侧身探出并停留
+Present_A   1.6s  后仰 -10° → 前倾 +6°，squash 1.08/0.92
+Float_A     3.2s  bob 1.6、yawWave 3 的慢速漂浮
+Hiccup_A    .45s  pitch +10° 急顿，squash 1.12/0.88
+```
+
+状态表新增：
+
+```js
+pulsing    : clips [Heartbeat_A], face calm,       loop
+disagreeing: clips [Shake_A],     face squinted,   hold 1.4, next idle
+peeking    : clips [Peek_A],      face inspecting, hold 2.4, next idle
+presenting : clips [Present_A],   face happy,      hold 1.6, next idle
+floating   : clips [Float_A],     face calm,       loop
+hiccup     : clips [Hiccup_A],    face surprised,  hold 1,   next idle
+```
+
 ### 3. 新表情（wink）
 
 - `Br.wink`：左眼保持竖胶囊，右眼压成横线，形成单眼眨眼；`Er` 接受 `wink`。
@@ -63,13 +90,18 @@ wink   : clips [Wink_A],       face wink,               next idle
 
 ## 二、UI 接入
 
-- `types.ts`：`SHAPE_OPTIONS` +2；`Lab` 组加入 `pace`/`wink`。
-- `i18n.ts`：中英文的身体、状态、表情（wink）标签。
+- `types.ts`：`SHAPE_OPTIONS` +2；`Lab` 组加入 `pace`/`wink`，以及
+  `pulsing`/`disagreeing`/`peeking`/`presenting`/`floating`/`hiccup`。
+- `i18n.ts`：中英文的身体、状态、表情（wink）标签，并补齐新增状态标签。
 
 ## 三、实测（真实引擎，`createMotionCore` + `createStateGraph` + `renderMarkScene`）
 
 28 个身体全部渲染成功，每个都是 3 条 path + 1 个 mask + 2 只眼（pumpkin 5 条，sphere 1 条）。
-引擎总数为 **28 个身体 / 37 个片段 / 59 个状态**。
+引擎总数为 **28 个身体 / 43 个片段 / 65 个状态**。
+
+新增的 6 个状态由 `markEngine.test.ts` 的“每个目录状态都能创建并切换”用例覆盖；
+动作时长与 `holdSeconds` 对齐（pulsing 2.2s、disagreeing 1.4s、peeking 2.4s、
+presenting 1.6s、floating 3.0s、hiccup 1.0s）。
 
 | 状态 | 状态迁移 | face | 观测 |
 | --- | --- | --- | --- |

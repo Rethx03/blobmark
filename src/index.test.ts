@@ -17,8 +17,8 @@ describe("package surface", () => {
   it("ships the full shape, color, and state catalogs", () => {
     expect(api.SHAPE_OPTIONS).toHaveLength(28);
     expect(api.COLOR_OPTIONS).toHaveLength(11);
-    expect(api.MARK_STATE_GROUPS.flatMap((group) => group.states)).toHaveLength(59);
-    expect(api.listMarkStates()).toHaveLength(59);
+    expect(api.MARK_STATE_GROUPS.flatMap((group) => group.states)).toHaveLength(65);
+    expect(api.listMarkStates()).toHaveLength(65);
     expect(Object.keys(api.AVATAR_PRESETS).length).toBeGreaterThanOrEqual(8);
     expect(Object.keys(api.AVATAR_ACTIONS).length).toBeGreaterThanOrEqual(12);
   });

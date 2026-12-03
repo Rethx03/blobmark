@@ -3,6 +3,8 @@ import {
   canonicalBody,
   createAppearance,
   createMarkEngine,
+  createMotionCore,
+  createStateGraph,
   defaultFill,
 } from "../engine/mark-engine.js";
 import {
@@ -24,6 +26,37 @@ const options: MarkEngineOptions = {
   followPointer: true,
   reducedMotion: false,
   maxFrameRate: 60,
+};
+
+interface MotionFrame {
+  readonly quat: readonly [number, number, number, number];
+  readonly offset: readonly [number, number];
+  readonly squash: readonly [number, number];
+}
+
+interface MotionCore {
+  advance(deltaSeconds: number): void;
+  frame(): MotionFrame;
+}
+
+interface MotionGraph {
+  advance(deltaSeconds: number): void;
+}
+
+const sampleMotion = (
+  state: MarkState,
+  seconds: number,
+): readonly MotionFrame[] => {
+  const core = createMotionCore({ body: "sphere" }) as MotionCore;
+  const graph = createStateGraph(core, state, { seed: 7 }) as MotionGraph;
+  const frames: MotionFrame[] = [];
+  const steps = Math.round(seconds * 60);
+  for (let step = 0; step < steps; step += 1) {
+    graph.advance(1 / 60);
+    core.advance(1 / 60);
+    frames.push(core.frame());
+  }
+  return frames;
 };
 
 const probeOptions = (state: MarkState): MarkEngineOptions => ({
@@ -126,5 +159,37 @@ describe("Mark engine", () => {
         state,
       ).not.toThrow();
     }
+  });
+
+  // The new Lab states are hand-authored clips, so the catalog checks above can
+  // only prove they load. These probes prove the clips actually move.
+  it("gives the new Lab states real motion", () => {
+    const rotationAngle = (frame: MotionFrame): number =>
+      2 * Math.acos(Math.min(1, Math.abs(frame.quat[0]))) * (180 / Math.PI);
+    const peak = <T>(frames: readonly T[], read: (frame: T) => number): number =>
+      Math.max(...frames.map(read));
+
+    const pulse = sampleMotion("pulsing", 1.2);
+    expect(peak(pulse, (frame) => frame.squash[0])).toBeGreaterThan(1.1);
+
+    const shake = sampleMotion("disagreeing", 1);
+    expect(peak(shake, rotationAngle)).toBeGreaterThan(10);
+
+    const peek = sampleMotion("peeking", 1.2);
+    expect(peak(peek, rotationAngle)).toBeGreaterThan(20);
+
+    const present = sampleMotion("presenting", 1.2);
+    expect(Math.min(...present.map((frame) => frame.squash[0]))).toBeLessThan(
+      0.98,
+    );
+    expect(peak(present, (frame) => frame.squash[0])).toBeGreaterThan(1.05);
+
+    const float = sampleMotion("floating", 2.4);
+    expect(
+      peak(float, (frame) => Math.abs(frame.offset[1])),
+    ).toBeGreaterThan(0.02);
+
+    const hiccup = sampleMotion("hiccup", 0.8);
+    expect(peak(hiccup, (frame) => frame.squash[0])).toBeGreaterThan(1.1);
   });
 });

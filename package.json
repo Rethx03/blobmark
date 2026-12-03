@@ -3,7 +3,7 @@
   "version": "0.4.0",
   "private": true,
   "type": "module",
-  "description": "Blobmark: animated agent mark with React and framework-free components, 28 body shapes, 11 ink colors, 59 motion states, ready-made presets and behaviour actions.",
+  "description": "Blobmark: animated agent mark with React and framework-free components, 28 body shapes, 11 ink colors, 65 motion states, ready-made presets and behaviour actions.",
   "license": "UNLICENSED",
   "keywords": [
     "blobmark",

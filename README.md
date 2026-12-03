@@ -15,12 +15,13 @@ inspect every shape, color, and state.
 
 ## Features
 
-- 59 animation states grouped by lifecycle, reactions, morphs, product, brand, and lab
+- 65 animation states grouped by lifecycle, reactions, morphs, product, brand, and lab
 - 28 procedural body shapes
-- Lab: ghost/cookie bodies and sneeze/shiver/stretch/doze/pace/wink behaviours
+- Lab: ghost/cookie bodies and sneeze/shiver/stretch/doze/pace/wink plus
+  pulsing/disagreeing/peeking/presenting/floating/hiccup behaviours
 - 11 preset ink colors plus custom hex colors
 - 10 named presets that combine shape, ink, and an entrance state
-- 26 behaviour actions with timing, chaining, and automatic return to rest
+- 20 behaviour actions with timing, chaining, and automatic return to rest
 - React component and hook, plus a React-free DOM mount controller
 - State-aware clips, facial presets, morphs, and bridge transitions
 - Pointer-following gaze, blinking, squash, bob, spin, and poke effects
@@ -152,9 +153,7 @@ While an action is playing it outranks every other state source. A changed
 `state` option or a new `facts`-derived state during playback becomes the new
 resting state and is applied when the action ends, instead of cancelling it. An
 action that declares `returnState` makes that state the new resting state.
-`shutdown` uses this to stay asleep instead of popping back to the previous
-resting state. `avatar.setState(...)` and `avatar.stop()` still cancel
-immediately.
+`avatar.setState(...)` and `avatar.stop()` still cancel immediately.
 
 These precedence rules belong to `useBlobMark`; `mountBlobMark` keeps its own
 `config.state` as the base state.
@@ -168,8 +167,8 @@ while an action plays, so the effect would replay it.
 import { AVATAR_ACTIONS, actionDurationMs, resolveAvatarAction } from "blobmark";
 
 // greet, nod, celebrate, spin, think, search, code, success, failure,
-// sleep, wake, alert, dance, listen, wait, laugh, proud, confused,
-// compute, upload, download, write, connect, drag, shutdown, wink
+// sleep, wake, alert, dance, listen, pulse, disagree, peek, present,
+// float, hiccup
 const action = resolveAvatarAction("success");
 actionDurationMs(action); // total playback time in ms
 
@@ -253,7 +252,7 @@ import {
 | `blobmark/style.css`| Component stylesheet                                                 |
 
 The catalogs are exported as values for building your own UI:
-`SHAPE_OPTIONS` (28), `COLOR_OPTIONS` (11 + hex), `MARK_STATE_GROUPS` (59),
+`SHAPE_OPTIONS` (28), `COLOR_OPTIONS` (11 + hex), `MARK_STATE_GROUPS` (65),
 `ACTIVITY_TO_STATE`, and `listMarkStates()`.
 
 ### Server rendering

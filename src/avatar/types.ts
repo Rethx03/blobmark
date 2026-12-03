@@ -120,7 +120,20 @@ export const MARK_STATE_GROUPS = [
   },
   {
     label: "Lab",
-    states: ["sneeze", "shiver", "stretch", "doze", "pace", "wink"],
+    states: [
+      "sneeze",
+      "shiver",
+      "stretch",
+      "doze",
+      "pace",
+      "wink",
+      "pulsing",
+      "disagreeing",
+      "peeking",
+      "presenting",
+      "floating",
+      "hiccup",
+    ],
   },
 ] as const;
 

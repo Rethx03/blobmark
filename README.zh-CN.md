@@ -13,12 +13,13 @@ Blobmark 是一个动态代理标志，同时也打包为 npm 库。包内直接
 
 ## 功能
 
-- 59 种动画状态，分为生命周期、情绪反应、形态效果、产品行为、品牌展示和实验
+- 65 种动画状态，分为生命周期、情绪反应、形态效果、产品行为、品牌展示和实验
 - 28 种程序化身体形状
-- 实验：幽灵/饼干两个身体，打喷嚏/发抖/伸懒腰/打盹/踱步/眨眼六个行为
+- 实验：幽灵/饼干两个身体，以及打喷嚏/发抖/伸懒腰/打盹/踱步/眨眼/脉动/
+  不赞同/偷看/展示/漂浮/打嗝十二个行为
 - 11 种预设墨水颜色及自定义十六进制颜色
 - 10 套命名形象预设，组合形状、墨水颜色与入场状态
-- 26 个行为动作，带时序、可串联，并会自动回到静止状态
+- 20 个行为动作，带时序、可串联，并会自动回到静止状态
 - 同时提供 React 组件、React Hook 以及无需 React 的 DOM 挂载控制器
 - 状态动画片段、面部预设、形态效果和桥接过渡
 - 指针跟随视线、眨眼、挤压、上下浮动、旋转及戳动效果
@@ -145,8 +146,7 @@ const config: AvatarConfig = createAvatarConfig({
 
 动作播放期间优先级最高。播放过程中 `state` 变化或 facts 推导出的状态变化，会成为新的
 静止状态并在动作结束后生效，而不会打断动作；动作若显式声明了 `returnState`，该状态
-会成为新的静止状态。`shutdown` 借此在结束后保持睡眠，而不是立刻弹回之前的静止状态。
-`avatar.setState(...)` 和 `avatar.stop()` 仍然会立即取消动作。
+会成为新的静止状态。`avatar.setState(...)` 和 `avatar.stop()` 仍然会立即取消动作。
 
 这套优先级规则属于 `useBlobMark`；`mountBlobMark` 仍然以自身的 `config.state` 作为
 基准状态。
@@ -159,8 +159,8 @@ const config: AvatarConfig = createAvatarConfig({
 import { AVATAR_ACTIONS, actionDurationMs, resolveAvatarAction } from "blobmark";
 
 // greet、nod、celebrate、spin、think、search、code、success、failure、
-// sleep、wake、alert、dance、listen、wait、laugh、proud、confused、
-// compute、upload、download、write、connect、drag、shutdown、wink
+// sleep、wake、alert、dance、listen、pulse、disagree、peek、present、
+// float、hiccup
 const action = resolveAvatarAction("success");
 actionDurationMs(action); // 总播放时长（毫秒）
 
@@ -241,7 +241,7 @@ import {
 | `blobmark/style.css` | 组件样式表                                               |
 
 构建自定义界面所需的目录数据都以值的形式导出：`SHAPE_OPTIONS`（28）、
-`COLOR_OPTIONS`（11 + 色值）、`MARK_STATE_GROUPS`（59）、
+`COLOR_OPTIONS`（11 + 色值）、`MARK_STATE_GROUPS`（65）、
 `ACTIVITY_TO_STATE` 和 `listMarkStates()`。
 
 ### 服务端渲染

@@ -6,10 +6,13 @@
 
 行号以当前工作区文件为准。
 
-> Lab 扩展后，引擎数据为 **28 个身体 / 37 个片段 / 59 个状态**：
+> Lab 扩展后，引擎数据为 **28 个身体 / 43 个片段 / 65 个状态**：
 > 新增 `ghost`、`cookie` 两个身体，`Sneeze_A/B/C`、`Shiver_A`、
 > `Stretch_A/B`、`Doze_A`、`Pace_A`、`Wink_A` 九个片段，
-> 以及 `sneeze/shiver/stretch/doze/pace/wink` 六个 Lab 状态。
+> 以及 `sneeze/shiver/stretch/doze/pace/wink` 六个 Lab 状态。随后又加入
+> `Heartbeat_A`、`Shake_A`、`Peek_A`、`Present_A`、`Float_A`、`Hiccup_A`
+> 六个动作片段，以及 `pulsing/disagreeing/peeking/presenting/floating/hiccup`
+> 六个状态；其中 `Float_A` 由 `__labClip` 生成，其余为手写关键帧。
 > `shy` 保持原有的 `Idle_D + calm` 动作不变。设计说明见 [lab/README.md](lab/README.md)。
 
 ## 0. 怎么验证
@@ -281,9 +284,9 @@ rotation 的终点取与 from 最近的等价角
 结束姿态 `[-15.911°, 33.253°, 25.360°]`，与 Idle_D 的 t=0 关键帧
 `[-15.896°, 33.293°, 25.385°]` 相差 < 0.05°。
 
-### 3.3 状态机：59 状态、37 片段
+### 3.3 状态机：65 状态、43 片段
 
-`Na`（`:3427`）把 59 个符号状态映射到：
+`Na`（`:3427`）把 65 个符号状态映射到：
 
 ```js
 { clips: string[], compactClips?, face?, morph?, next?, holdSeconds? }
