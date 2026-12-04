@@ -30,7 +30,8 @@ inspect every shape, color, and state.
 
 ## Requirements
 
-- Node.js `^20.19.0` or `>=22.12.0` (the test runner asks for `>=22.12.0`)
+- Node.js `^22.12.0`, `^24.0.0`, or `>=26.0.0` (see `.nvmrc`; Node 24 is the
+  pinned development version)
 - npm 10 or newer
 - React `>=18.3` (peer dependency, only for the React entry point)
 
@@ -129,7 +130,12 @@ const config: AvatarConfig = createAvatarConfig({
 
 Available configuration: `state`, `shape`, `color`, `colorHex`, `eyes`, `size`,
 `paused`, `followPointer`, `settleIdle`, `maxFrameRate` (`30 | 60`), and
-`reducedMotion`.
+`reducedMotion`. `followPointer` tracks the pointer while it is inside the host
+element.
+
+The mark is interactive by default: clicking, tapping, or pressing Enter/Space
+plays a bounce poke (`role="button"`). Pass `interactive={false}` to render a
+decorative `role="img"` mark with no built-in activation behaviour.
 
 Eyes are transparent cut-outs by default. They can also be painted, with an
 optional `#rrggbb` color (white when omitted):

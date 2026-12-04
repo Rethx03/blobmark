@@ -16,6 +16,10 @@ export interface MarkEngineInput {
   readonly resolution?: number;
   readonly id: string;
   readonly seed?: number | string;
+  /**
+   * Initial motion state. When omitted, no state graph is built until the
+   * first `setState` call.
+   */
   readonly state?: string;
   readonly clip?: unknown;
   readonly morph?: unknown;

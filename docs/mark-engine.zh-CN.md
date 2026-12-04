@@ -13,6 +13,15 @@
 4. **场景投影层**：生成 28 种身体形状、眼睛和 morph 部件。
 5. **SVG 差分层**：结构不变时只更新变化属性。
 
+## 类型边界
+
+`mark-engine.js` 是压缩后的运行时实现，`tsconfig.json` 保持 `allowJs: false`，
+不让 `tsc` 直接检查它；公开契约由手写的
+[`mark-engine.d.ts`](../src/engine/mark-engine.d.ts) 描述，并通过
+`markEngine.test.ts` 覆盖适配层与全部 59 个状态，通过
+`markEngine.dom.test.ts`、`MarkCanvas.test.tsx` 和 `vanilla.test.ts` 覆盖
+attach、update、pointer 与空闲休眠等 DOM 关键路径。
+
 ## 帧调度
 
 RAF 控制器维护目标帧间隔：
@@ -24,6 +33,9 @@ deltaSeconds <= 0.1
 ```
 
 不可见、页面隐藏或引擎已经稳定时停止推进。指针和组件输入会重新唤醒循环。
+
+指针监听绑定在 host 元素上，而不是 `window`：只有指针在 mark 内部移动时才更新
+视线，移出元素后复位，因此同页多个 mark 不会互相触发重算。
 
 输入按字段比较，只更新受影响的子系统：
 

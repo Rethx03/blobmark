@@ -10367,11 +10367,12 @@ function ig(e) {
     a = wa({
       body: t.body
     }),
-    o = t.state === void 0 ? null : za(a, t.state, {
+    G = state => za(a, state, {
       seed: tg(e.seed ?? e.id),
       isCompact: typeof t.size != `number` || t.size < Qh,
       isResting: !i()
     }),
+    o = t.state === void 0 ? null : G(t.state),
     s = typeof t.size == `number` ? t.size : 0,
     c = null,
     l = null,
@@ -10418,7 +10419,7 @@ function ig(e) {
       }), m();
     },
     v = () => {
-      t.state !== void 0 && o?.setState(t.state), m();
+      t.state !== void 0 && (o == null ? (o = G(t.state), o.setEmphasis(t.isEmphasized)) : o.setState(t.state)), m();
     },
     y = () => {
       o?.setEmphasis(t.isEmphasized), m();
@@ -10441,15 +10442,18 @@ function ig(e) {
     S = e => {
       if (a.setGazeAlways(t.isFollowingPointer), !t.isFollowingPointer) return null;
       let n = t => {
-        a.setGaze(Ii(e.getBoundingClientRect(), {
-          x: t.clientX,
-          y: t.clientY
-        })), l?.wake();
-      };
-      return window.addEventListener(`pointermove`, n, {
+          a.setGaze(Ii(e.getBoundingClientRect(), {
+            x: t.clientX,
+            y: t.clientY
+          })), l?.wake();
+        },
+        r = () => {
+          a.setGaze(null), l?.wake();
+        };
+      return e.addEventListener(`pointermove`, n, {
         passive: !0
-      }), () => {
-        window.removeEventListener(`pointermove`, n), a.setGaze(null), l?.wake();
+      }), e.addEventListener(`pointerleave`, r), () => {
+        e.removeEventListener(`pointermove`, n), e.removeEventListener(`pointerleave`, r), a.setGaze(null), l?.wake();
       };
     },
     C = e => {

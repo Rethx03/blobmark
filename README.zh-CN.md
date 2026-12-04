@@ -28,7 +28,7 @@ Blobmark 是一个动态代理标志，同时也打包为 npm 库。包内直接
 
 ## 环境要求
 
-- Node.js `^20.19.0` 或 `>=22.12.0`（测试运行器要求 `>=22.12.0`）
+- Node.js `^22.12.0`、`^24.0.0` 或 `>=26.0.0`（参见 `.nvmrc`，开发时固定使用 Node 24）
 - npm 10 或更高版本
 - React `>=18.3`（peer 依赖，仅 React 入口需要）
 
@@ -127,6 +127,10 @@ const config: AvatarConfig = createAvatarConfig({
 
 可配置项：`state`、`shape`、`color`、`colorHex`、`eyes`、`size`、`paused`、
 `followPointer`、`settleIdle`、`maxFrameRate`（`30 | 60`）、`reducedMotion`。
+`followPointer` 只在指针位于 host 元素内部时跟踪视线。
+
+mark 默认可交互：点击、轻触或按 Enter/Space 会播放一次弹跳戳动（`role="button"`）。
+传入 `interactive={false}` 可渲染为装饰性的 `role="img"`，不再绑定内部激活行为。
 
 眼睛默认是透明镂空，也可以填充颜色；颜色可省略，默认白色：
 

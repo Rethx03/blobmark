@@ -4,6 +4,7 @@ import {
   useId,
   useImperativeHandle,
   useRef,
+  type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import {
   createMarkEngineForOptions,
@@ -42,6 +43,7 @@ export const MarkCanvas = forwardRef<
     settleIdle = true,
     maxFrameRate = 60,
     reducedMotion = false,
+    interactive = true,
     className,
     ariaLabel,
   },
@@ -107,6 +109,18 @@ export const MarkCanvas = forwardRef<
     }, IDLE_SETTLE_MS);
   };
 
+  const actionPoke = (): void => {
+    wake();
+    engineRef.current?.poke("bounce");
+    scheduleIdleSettle();
+  };
+
+  const handleKeyDown = (event: ReactKeyboardEvent<HTMLSpanElement>): void => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    actionPoke();
+  };
+
   useImperativeHandle(
     forwardedRef,
     () => ({
@@ -139,7 +153,6 @@ export const MarkCanvas = forwardRef<
     wake();
     scheduleIdleSettle();
     // The engine receives primitives plus appearance/body objects.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     color,
     colorHex,
@@ -167,17 +180,20 @@ export const MarkCanvas = forwardRef<
   return (
     <span
       aria-label={ariaLabel ?? `Blobmark avatar, ${state}`}
-      className={["blob-mark", "blob-mark--canvas", className]
+      className={[
+        "blob-mark",
+        "blob-mark--canvas",
+        interactive ? "blob-mark--interactive" : undefined,
+        className,
+      ]
         .filter(Boolean)
         .join(" ")}
       data-mark-state={state}
-      onClick={() => {
-        wake();
-        engineRef.current?.poke("bounce");
-        scheduleIdleSettle();
-      }}
+      onClick={interactive ? actionPoke : undefined}
+      onKeyDown={interactive ? handleKeyDown : undefined}
       ref={hostRef}
-      role="img"
+      role={interactive ? "button" : "img"}
+      tabIndex={interactive ? 0 : undefined}
       style={{ height: size, width: size }}
     >
       <span aria-hidden="true" className="blob-mark__canvas" ref={canvasRef} />

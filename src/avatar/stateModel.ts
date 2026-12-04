@@ -28,6 +28,21 @@ export const ACTIVITY_TO_STATE: Readonly<
   waiting: "waiting",
 };
 
+/**
+ * Maps a possibly-external activity verb onto a playable state.
+ *
+ * Facts can come from IPC or parsed JSON, so the verb is not guaranteed to be a
+ * declared key. Only own properties of the table count: inherited keys such as
+ * `constructor` or `__proto__` must never become a mark state.
+ */
+const activityState = (verb: ActivityVerb | undefined): MarkState => {
+  if (verb === undefined) return "working";
+  const next = Object.prototype.hasOwnProperty.call(ACTIVITY_TO_STATE, verb)
+    ? ACTIVITY_TO_STATE[verb]
+    : undefined;
+  return next ?? "working";
+};
+
 const settlementState = (
   settlement: TurnSettlement | null | undefined,
   nowMs: number,
@@ -51,8 +66,7 @@ export const deriveMarkState = (
   if (agent !== null && agent !== undefined) {
     if (agent.isRunning === true || agent.isComposingMessage === true) {
       if (agent.isStreaming === true) return "streaming";
-      const verb = agent.currentActivity?.verb;
-      return verb === undefined ? "working" : ACTIVITY_TO_STATE[verb];
+      return activityState(agent.currentActivity?.verb);
     }
     if (agent.awaitingUserResponse === true) return "blocked";
     const settled = settlementState(agent.lastTurnSettlement, nowMs);
@@ -62,8 +76,7 @@ export const deriveMarkState = (
   if (surfaceFacts !== null && surfaceFacts !== undefined) {
     if (surfaceFacts.isRunning === true || surfaceFacts.isComposingMessage === true) {
       if (surfaceFacts.isStreaming === true) return "streaming";
-      const verb = surfaceFacts.currentActivity?.verb;
-      return verb === undefined ? "working" : ACTIVITY_TO_STATE[verb];
+      return activityState(surfaceFacts.currentActivity?.verb);
     }
     if (surfaceFacts.awaitingUserResponse === true) return "blocked";
     const settled = settlementState(surfaceFacts.lastTurnSettlement, nowMs);

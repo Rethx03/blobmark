@@ -20,6 +20,9 @@ export interface UseBlobMarkOptions extends AvatarConfigInput {
   /**
    * Agent facts to derive the state from. When provided, the hook follows the
    * regular `deriveMarkState` rules instead of a fixed `state`.
+   *
+   * `null` and `undefined` both mean "no facts available": the mark falls back
+   * to the `state` option, then to the resolved preset state.
    */
   readonly facts?: AgentFacts | null;
   /** Surface-level facts used when the roster facts are not available. */
@@ -28,6 +31,8 @@ export interface UseBlobMarkOptions extends AvatarConfigInput {
   readonly factsIntervalMs?: number;
   readonly className?: string;
   readonly ariaLabel?: string;
+  /** Enable the built-in click/keyboard poke. Defaults to `true`. */
+  readonly interactive?: boolean;
 }
 
 /**
@@ -68,9 +73,12 @@ const resolveInitialState = (input: UseBlobMarkOptions): MarkState =>
  *
  * State precedence, from strongest to weakest:
  * 1. a running behaviour action (it returns to the state below when done);
- * 2. the `facts`-derived state, when facts are provided;
+ * 2. the `facts`-derived state, while facts are provided;
  * 3. the `state` option, applied when it changes;
  * 4. the preset entrance state, or `idle`.
+ *
+ * When the facts source disappears, the mark returns to 3, then 4, instead of
+ * staying on the last derived state.
  *
  * A change to 2 or 3 while an action plays updates the resting state instead of
  * cancelling the action; `setState()` and `stop()` cancel immediately. An action
@@ -85,6 +93,7 @@ export const useBlobMark = (
     facts,
     surfaceFacts,
     factsIntervalMs,
+    interactive,
     ...configInput
   } = options;
 
@@ -95,7 +104,6 @@ export const useBlobMark = (
   const config = useMemo(
     () => createAvatarConfig(configInput),
     // The config input is a flat bag of primitives.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [
       configInput.preset,
       configInput.state,
@@ -230,8 +238,10 @@ export const useBlobMark = (
     ref.current?.restart();
   }, []);
 
-  const hasFacts = facts !== undefined || surfaceFacts !== undefined;
+  // `null` explicitly means "no facts available", just like `undefined`.
+  const hasFacts = facts != null || surfaceFacts != null;
   const explicitState = options.state;
+  const fallbackState = explicitState ?? config.state;
 
   // Keep the hook usable as a controlled state manager: a changed `state`
   // option becomes the resting state. A running action keeps the stage until
@@ -258,8 +268,18 @@ export const useBlobMark = (
   }, []);
 
   useEffect(() => {
-    if (hasFacts) derive();
-  }, [derive, facts, surfaceFacts, hasFacts]);
+    if (hasFacts) {
+      derive();
+      return;
+    }
+    // The facts source disappeared (or was never present): fall back to the
+    // explicit state, then the resolved preset state.
+    restingStateRef.current = fallbackState;
+    if (actionRef.current !== null) return;
+    if (fallbackState === stateRef.current) return;
+    stateRef.current = fallbackState;
+    setState(fallbackState);
+  }, [derive, facts, fallbackState, hasFacts, surfaceFacts]);
 
   useEffect(() => {
     if (!hasFacts) return;
@@ -269,8 +289,8 @@ export const useBlobMark = (
   }, [derive, factsIntervalMs, hasFacts]);
 
   const props = useMemo<MarkCanvasProps>(
-    () => ({ ...config, state, className, ariaLabel }),
-    [ariaLabel, className, config, state],
+    () => ({ ...config, state, className, ariaLabel, interactive }),
+    [ariaLabel, className, config, interactive, state],
   );
   const propsRef = useRef(props);
   const configRef = useRef(config);

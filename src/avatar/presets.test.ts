@@ -64,6 +64,21 @@ describe("avatar presets", () => {
     expect(overridden.colorHex).toBe("#123456");
   });
 
+  it("drops a preset custom ink when an explicit palette color wins", () => {
+    const recolored = createAvatarConfig({ preset: "sunset", color: "blue" });
+    expect(recolored.color).toBe("blue");
+    expect(recolored.colorHex).toBeUndefined();
+
+    // An explicit hex still beats both the preset and the palette color.
+    const custom = createAvatarConfig({
+      preset: "sunset",
+      color: "blue",
+      colorHex: "#123456",
+    });
+    expect(custom.color).toBe("blue");
+    expect(custom.colorHex).toBe("#123456");
+  });
+
   it("defaults to cut-out eyes and accepts a fill override", () => {
     expect(createAvatarConfig().eyes).toEqual({ mode: "cutout" });
 

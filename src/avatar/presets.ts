@@ -196,7 +196,11 @@ export const createAvatarConfig = (
     state: input.state ?? preset?.state ?? DEFAULT_AVATAR_CONFIG.state,
     shape: input.shape ?? preset?.shape ?? DEFAULT_AVATAR_CONFIG.shape,
     color: input.color ?? preset?.color ?? DEFAULT_AVATAR_CONFIG.color,
-    colorHex: input.colorHex ?? preset?.colorHex,
+    // An explicit palette color replaces the preset's ink entirely; the
+    // preset's custom hex only survives when neither is overridden.
+    colorHex:
+      input.colorHex ??
+      (input.color === undefined ? preset?.colorHex : undefined),
     eyes: input.eyes ?? preset?.eyes ?? DEFAULT_AVATAR_CONFIG.eyes,
     size: input.size ?? DEFAULT_AVATAR_CONFIG.size,
     paused: input.paused ?? DEFAULT_AVATAR_CONFIG.paused,
