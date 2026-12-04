@@ -34,7 +34,8 @@ inspect every shape, color, and state.
 - React `>=18.3` (peer dependency, only for the React entry point)
 
 For development and tests, use Node `^22.12.0`, `^24.0.0`, or `>=26.0.0`
-(vitest 5 requires it; `.nvmrc` pins Node 24) and npm 10.2 or newer.
+(vitest 5 requires it; Node 24 is the development version used by this
+repository) and npm 10.9 or newer.
 
 ## Install the package
 
