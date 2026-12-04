@@ -30,9 +30,12 @@ inspect every shape, color, and state.
 
 ## Requirements
 
-- Node.js `^20.19.0` or `>=22.12.0` (the test runner asks for `>=22.12.0`)
-- npm 10 or newer
+- Node.js `^20.19.0` or `>=22.12.0` to use the built package (it targets ES2020)
 - React `>=18.3` (peer dependency, only for the React entry point)
+
+For development and tests, use Node `^22.12.0`, `^24.0.0`, or `>=26.0.0`
+(vitest 5 requires it; Node 24 is the development version used by this
+repository) and npm 10.9 or newer.
 
 ## Install the package
 
@@ -129,7 +132,18 @@ const config: AvatarConfig = createAvatarConfig({
 
 Available configuration: `state`, `shape`, `color`, `colorHex`, `eyes`, `size`,
 `paused`, `followPointer`, `settleIdle`, `maxFrameRate` (`30 | 60`), and
-`reducedMotion`.
+`reducedMotion`. `followPointer` tracks the pointer while it is inside the host
+element.
+
+The mark is interactive by default: clicking, tapping, or pressing Enter/Space
+plays a bounce poke (`role="button"`). Pass `interactive={false}` to render a
+decorative `role="img"` mark with no built-in activation behaviour. Do this when
+the mark sits inside your own button or menu item, so the surrounding control
+keeps a single focus target and owns the activation.
+
+> Compatibility note: interactive marks now expose `role="button"` instead of
+> the previous always-`img` role. Pass `interactive={false}` to keep the
+> decorative semantics and the original snapshot output.
 
 Eyes are transparent cut-outs by default. They can also be painted, with an
 optional `#rrggbb` color (white when omitted):

@@ -27,12 +27,14 @@ const controllerRef: { current: BlobMarkController | null } = { current: null };
 
 const Harness = ({
   facts,
+  surfaceFacts,
   state,
 }: {
-  readonly facts?: AgentFacts;
+  readonly facts?: AgentFacts | null;
+  readonly surfaceFacts?: AgentFacts | null;
   readonly state?: MarkState;
 }): ReactElement => {
-  const avatar = useBlobMark({ preset: "classic", facts, state });
+  const avatar = useBlobMark({ preset: "classic", facts, surfaceFacts, state });
   controllerRef.current = avatar;
   return <span data-state={avatar.state} />;
 };
@@ -143,6 +145,81 @@ describe("useBlobMark actions and state precedence", () => {
 
     await advance(2_300);
     expect(controllerRef.current?.state).toBe("idle");
+    expect(controllerRef.current?.activeAction).toBeNull();
+  });
+
+  it("falls back to the state option when facts are removed", async () => {
+    await render(
+      <Harness
+        state="working"
+        facts={{ isRunning: true, currentActivity: { verb: "coding" } }}
+      />,
+    );
+    expect(controllerRef.current?.state).toBe("coding");
+
+    await render(<Harness state="working" />);
+    expect(controllerRef.current?.state).toBe("working");
+
+    // The facts interval must not keep applying the stale derivation.
+    await advance(3_000);
+    expect(controllerRef.current?.state).toBe("working");
+  });
+
+  it("treats null facts as absent instead of overriding the state option", async () => {
+    await render(
+      <Harness
+        state="working"
+        facts={{ isRunning: true, currentActivity: { verb: "coding" } }}
+      />,
+    );
+    expect(controllerRef.current?.state).toBe("coding");
+
+    await render(<Harness state="working" facts={null} />);
+    expect(controllerRef.current?.state).toBe("working");
+
+    await advance(3_000);
+    expect(controllerRef.current?.state).toBe("working");
+  });
+
+  it("falls back to the preset state when the state option is removed", async () => {
+    await render(<Harness state="working" />);
+    expect(controllerRef.current?.state).toBe("working");
+
+    await render(<Harness />);
+    expect(controllerRef.current?.state).toBe("idle");
+  });
+
+  it("falls back when only surface facts disappear", async () => {
+    await render(
+      <Harness
+        state="working"
+        surfaceFacts={{ isRunning: true, currentActivity: { verb: "reading" } }}
+      />,
+    );
+    expect(controllerRef.current?.state).toBe("reading");
+
+    await render(<Harness state="working" />);
+    expect(controllerRef.current?.state).toBe("working");
+  });
+
+  it("lands on the fallback state when facts disappear mid-action", async () => {
+    await render(
+      <Harness
+        state="working"
+        facts={{ isRunning: true, currentActivity: { verb: "coding" } }}
+      />,
+    );
+    await act(async () => {
+      controllerRef.current?.play("success");
+    });
+    expect(controllerRef.current?.state).toBe("finished");
+
+    await render(<Harness state="working" />);
+    // The action keeps the stage, but the resting state already moved back.
+    expect(controllerRef.current?.state).toBe("finished");
+
+    await advance(2_300);
+    expect(controllerRef.current?.state).toBe("working");
     expect(controllerRef.current?.activeAction).toBeNull();
   });
 

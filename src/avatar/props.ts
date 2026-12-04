@@ -40,6 +40,11 @@ export interface MarkProps {
   readonly maxFrameRate?: 30 | 60;
   /** Render an already-settled static frame and stop the loop. */
   readonly reducedMotion?: boolean;
+  /**
+   * Respond to clicks, taps, and Enter/Space with a bounce poke. Defaults to
+   * `true`; set to `false` for a decorative, non-interactive mark.
+   */
+  readonly interactive?: boolean;
   /** Extra class names for the host element. */
   readonly className?: string;
   /** Accessible name; defaults to `Blobmark avatar, <state>`. */

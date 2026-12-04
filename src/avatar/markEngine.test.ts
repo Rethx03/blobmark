@@ -11,6 +11,7 @@ import {
   updateMarkEngine,
   type MarkEngineOptions,
 } from "./markEngine.js";
+import { createAvatarConfig } from "./presets.js";
 import { listMarkStates } from "./stateModel.js";
 import type { MarkState } from "./types.js";
 
@@ -77,6 +78,10 @@ describe("Mark engine", () => {
     expect(resolveColorHex("blue", "#12ab9f")).toBe("#12ab9f");
     expect(resolveColorHex("blue", "invalid")).toBe("#1084fe");
     expect(resolveColorHex("violet")).toBe("#9159fe");
+
+    // An explicit palette color must also replace a preset's custom ink.
+    const recolored = createAvatarConfig({ preset: "sunset", color: "blue" });
+    expect(resolveColorHex(recolored.color, recolored.colorHex)).toBe("#1084fe");
   });
 
   it("creates and updates the public engine contract", () => {
@@ -100,6 +105,24 @@ describe("Mark engine", () => {
       state: "idle",
     });
     expect(Object.keys(direct).sort()).toEqual(Object.keys(engine).sort());
+  });
+
+  it("creates the state graph lazily when setState is called without state", () => {
+    const engine = createMarkEngine({
+      id: "lazy-state",
+      body: canonicalBody("blob"),
+      appearance: createAppearance("#1084fe"),
+      size: 120,
+      fill: defaultFill,
+    });
+
+    // Before the graph exists, an unknown state would have been a silent
+    // no-op; the lazy graph now reports it just like an initial state does.
+    expect(() => engine.setState("not-a-state")).toThrow();
+
+    for (const state of listMarkStates()) {
+      expect(() => engine.setState(state), state).not.toThrow();
+    }
   });
 
   // The catalog is typed, so TypeScript cannot prove the engine implements it.

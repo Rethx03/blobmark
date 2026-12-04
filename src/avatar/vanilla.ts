@@ -32,6 +32,14 @@ export interface MountAvatarOptions extends AvatarConfigInput {
   readonly ariaLabel?: string;
   /** Extra class names appended to the host element. */
   readonly className?: string;
+  /**
+   * Respond to clicks, taps, and Enter/Space with a bounce poke. Defaults to
+   * `true`; set to `false` for a decorative, non-interactive mark.
+   *
+   * This is a mount-time choice: `setConfig` only merges `AvatarConfig` fields
+   * and cannot change it afterwards.
+   */
+  readonly interactive?: boolean;
 }
 
 export interface MountedBlobMark {
@@ -43,7 +51,10 @@ export interface MountedBlobMark {
   setState(state: MarkState): void;
   setShape(shape: BotShape): void;
   setColor(color: BotColor, colorHex?: string): void;
-  /** Merges a partial config and re-applies it to the engine. */
+  /**
+   * Merges a partial config and re-applies it to the engine. The `interactive`
+   * option is fixed at mount time and is not part of `AvatarConfig`.
+   */
   setConfig(patch: Partial<AvatarConfig>): void;
   /** Plays a named behaviour action, then returns to the resting state. */
   play(action: AvatarActionId | AvatarAction | string): void;
@@ -89,10 +100,18 @@ export const mountBlobMark = (
   });
   const id = `motion-vanilla-${++mountCounter}`;
   const ariaLabel = (): string => input.ariaLabel ?? `Blobmark avatar, ${config.state}`;
+  const interactive = input.interactive ?? true;
 
   const element = document.createElement("span");
-  element.className = [HOST_CLASS, input.className].filter(Boolean).join(" ");
-  element.setAttribute("role", "img");
+  element.className = [
+    HOST_CLASS,
+    interactive ? "blob-mark--interactive" : undefined,
+    input.className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  element.setAttribute("role", interactive ? "button" : "img");
+  if (interactive) element.tabIndex = 0;
   element.setAttribute("aria-label", ariaLabel());
   element.style.width = `${config.size}px`;
   element.style.height = `${config.size}px`;
@@ -162,6 +181,9 @@ export const mountBlobMark = (
   // Apply the resolved config once so the DOM reflects the preset (including
   // `data-mark-state`) before the first frame.
   applyConfig({});
+  // The engine starts playing, so an idle mark must still settle on its own,
+  // exactly like the React canvas does after its update effect.
+  scheduleSettle();
 
   const runner: AvatarActionRunner = createAvatarActionRunner({
     getBaseState: () => config.state,
@@ -186,7 +208,16 @@ export const mountBlobMark = (
     scheduleSettle();
   };
 
-  element.addEventListener("click", handleClick);
+  const handleKeyDown = (event: KeyboardEvent): void => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    handleClick();
+  };
+
+  if (interactive) {
+    element.addEventListener("click", handleClick);
+    element.addEventListener("keydown", handleKeyDown);
+  }
 
   let destroyed = false;
 
@@ -203,10 +234,14 @@ export const mountBlobMark = (
       scheduleSettle();
     },
     setShape(shape) {
+      wake();
       applyConfig({ shape });
+      scheduleSettle();
     },
     setColor(color, colorHex) {
+      wake();
       applyConfig({ color, colorHex });
+      scheduleSettle();
     },
     setConfig(patch) {
       applyConfig(patch);
@@ -226,13 +261,19 @@ export const mountBlobMark = (
       scheduleSettle();
     },
     blink() {
+      wake();
       engine.blink();
+      scheduleSettle();
     },
     look(direction) {
+      wake();
       engine.look(direction);
+      scheduleSettle();
     },
     gaze(direction) {
+      wake();
       engine.gaze(direction);
+      scheduleSettle();
     },
     restart() {
       wake();
@@ -246,6 +287,7 @@ export const mountBlobMark = (
       clearSettle();
       engine.setPlaying(false);
       element.removeEventListener("click", handleClick);
+      element.removeEventListener("keydown", handleKeyDown);
       detach();
       element.remove();
     },

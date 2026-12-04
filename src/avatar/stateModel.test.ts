@@ -5,7 +5,7 @@ import {
   deriveMarkState,
   listMarkStates,
 } from "./stateModel.js";
-import { MARK_STATE_GROUPS } from "./types.js";
+import { MARK_STATE_GROUPS, type ActivityVerb } from "./types.js";
 
 describe("deriveMarkState", () => {
   it("defaults to idle", () => {
@@ -39,6 +39,22 @@ describe("deriveMarkState", () => {
         1_000,
       ),
     ).toBe("reading");
+  });
+
+  it("falls back to working for unknown or inherited activity verbs", () => {
+    // Facts can come from IPC/JSON and are not guaranteed to be declared.
+    const unknownVerbs = ["teleporting", "__proto__", "constructor", "toString"];
+    for (const verb of unknownVerbs) {
+      const facts = {
+        isRunning: true,
+        currentActivity: { verb: verb as ActivityVerb },
+      };
+      expect(deriveMarkState(facts, 1_000), verb).toBe("working");
+      expect(
+        deriveMarkState(null, 1_000, facts),
+        `surface: ${verb}`,
+      ).toBe("working");
+    }
   });
 
   it("shows a recent successful settlement for eight seconds", () => {
