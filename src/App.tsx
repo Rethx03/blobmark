@@ -43,6 +43,7 @@ const ShapeGlyph = ({
     colorHex={colorHex}
     eyes={eyes}
     followPointer={false}
+    interactive={false}
     paused
     reducedMotion
     settleIdle={false}

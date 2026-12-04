@@ -35,6 +35,9 @@ export interface MountAvatarOptions extends AvatarConfigInput {
   /**
    * Respond to clicks, taps, and Enter/Space with a bounce poke. Defaults to
    * `true`; set to `false` for a decorative, non-interactive mark.
+   *
+   * This is a mount-time choice: `setConfig` only merges `AvatarConfig` fields
+   * and cannot change it afterwards.
    */
   readonly interactive?: boolean;
 }
@@ -48,7 +51,10 @@ export interface MountedBlobMark {
   setState(state: MarkState): void;
   setShape(shape: BotShape): void;
   setColor(color: BotColor, colorHex?: string): void;
-  /** Merges a partial config and re-applies it to the engine. */
+  /**
+   * Merges a partial config and re-applies it to the engine. The `interactive`
+   * option is fixed at mount time and is not part of `AvatarConfig`.
+   */
   setConfig(patch: Partial<AvatarConfig>): void;
   /** Plays a named behaviour action, then returns to the resting state. */
   play(action: AvatarActionId | AvatarAction | string): void;

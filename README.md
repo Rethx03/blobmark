@@ -30,10 +30,11 @@ inspect every shape, color, and state.
 
 ## Requirements
 
-- Node.js `^22.12.0`, `^24.0.0`, or `>=26.0.0` (see `.nvmrc`; Node 24 is the
-  pinned development version)
-- npm 10 or newer
+- Node.js `^20.19.0` or `>=22.12.0` to use the built package (it targets ES2020)
 - React `>=18.3` (peer dependency, only for the React entry point)
+
+For development and tests, use Node `^22.12.0`, `^24.0.0`, or `>=26.0.0`
+(vitest 5 requires it; `.nvmrc` pins Node 24) and npm 10.2 or newer.
 
 ## Install the package
 
@@ -135,7 +136,13 @@ element.
 
 The mark is interactive by default: clicking, tapping, or pressing Enter/Space
 plays a bounce poke (`role="button"`). Pass `interactive={false}` to render a
-decorative `role="img"` mark with no built-in activation behaviour.
+decorative `role="img"` mark with no built-in activation behaviour. Do this when
+the mark sits inside your own button or menu item, so the surrounding control
+keeps a single focus target and owns the activation.
+
+> Compatibility note: interactive marks now expose `role="button"` instead of
+> the previous always-`img` role. Pass `interactive={false}` to keep the
+> decorative semantics and the original snapshot output.
 
 Eyes are transparent cut-outs by default. They can also be painted, with an
 optional `#rrggbb` color (white when omitted):

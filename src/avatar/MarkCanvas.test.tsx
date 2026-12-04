@@ -154,6 +154,39 @@ describe("MarkCanvas lifecycle", () => {
     expect(engine.poke).toHaveBeenCalledWith("bounce");
   });
 
+  it("passes the resolved options to the engine", async () => {
+    await render(
+      <MarkCanvas
+        state="coding"
+        shape="star"
+        color="violet"
+        size={64}
+        paused
+        followPointer={false}
+      />,
+    );
+
+    expect(engineMock.createMarkEngineForOptions).toHaveBeenCalledWith(
+      expect.objectContaining({
+        shape: "star",
+        color: "violet",
+        state: "coding",
+        size: 64,
+        paused: true,
+        followPointer: false,
+        reducedMotion: false,
+        maxFrameRate: 60,
+      }),
+    );
+    expect(latestEngine().update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        body: "star6",
+        state: "coding",
+        isPlaying: false,
+      }),
+    );
+  });
+
   it("stays decorative when interactive is disabled", async () => {
     await render(<MarkCanvas state="idle" interactive={false} />);
     const engine = latestEngine();

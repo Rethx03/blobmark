@@ -91,6 +91,23 @@ describe("mountBlobMark", () => {
     expect(setPlaying).toHaveBeenLastCalledWith(false);
   });
 
+  it("settles again after a color change or gaze update", () => {
+    mark = mountBlobMark(container, { preset: "classic" });
+    const setPlaying = vi.spyOn(mark.engine, "setPlaying");
+    vi.advanceTimersByTime(1_400);
+
+    mark.setColor("violet");
+    expect(mark.config.color).toBe("violet");
+    expect(setPlaying).toHaveBeenLastCalledWith(true);
+    vi.advanceTimersByTime(1_400);
+    expect(setPlaying).toHaveBeenLastCalledWith(false);
+
+    mark.gaze([0.5, -0.25]);
+    expect(setPlaying).toHaveBeenLastCalledWith(true);
+    vi.advanceTimersByTime(1_400);
+    expect(setPlaying).toHaveBeenLastCalledWith(false);
+  });
+
   it("pokes on click and keyboard activation", () => {
     mark = mountBlobMark(container, { preset: "classic" });
     const poke = vi.spyOn(mark.engine, "poke");
